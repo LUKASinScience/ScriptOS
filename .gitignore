@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.venv/
+venv/
+
+# Build artifacts (PyInstaller)
+build/
+dist/
+ScriptOS.spec
+
+# Test run output
+tests/fixtures/runs/
+runs/
+
+# zensical docs site build output + cache (regenerate with: zensical build)
+site/
+.cache/
+
+# pytest cache
+.pytest_cache/
+
+# Editors
+.vscode/
+.idea/
+.DS_Store
+
