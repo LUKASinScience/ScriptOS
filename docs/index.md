@@ -70,9 +70,23 @@ Grab the latest version from the
 
 === "Linux"
 
-    Use the command line version (`pipx install scriptos`, see above). A desktop build,
-    `ScriptOS-linux.tar.gz`, is attached to releases, but it is experimental and has not been
-    tested on a real Linux distribution yet.
+    !!! warning "Experimental"
+        The Linux desktop build is experimental and has not been tested on a real Linux
+        distribution yet. It is only smoke-tested (starts without crashing) in CI.
+
+    **Command line (recommended):** `pipx install scriptos` (Python 3.11 or newer, see above).
+
+    **Desktop build:**
+
+    1. On the [Releases page](https://github.com/LUKASinScience/ScriptOS/releases/latest){ target="_blank" rel="noopener" },
+       under **Assets**, download **`ScriptOS-linux.tar.gz`**.
+    2. Extract it (`tar -xzf ScriptOS-linux.tar.gz`) and start it with `./ScriptOS/ScriptOS`.
+    3. If it does not start, install the Qt system libraries. On Debian/Ubuntu:
+
+        ```bash
+        sudo apt-get install libxcb-cursor0 libxkbcommon-x11-0 libxcb-icccm4 libxcb-image0 \
+          libxcb-keysyms1 libxcb-render-util0 libxcb-shape0 libegl1
+        ```
 
 === "Build it yourself"
 
@@ -106,7 +120,7 @@ your loaded script — it works from anywhere, including the Environments page.
 
 ![Analysis card for a loaded script](assets/shots/analyze-run.png)
 
-1. Start ScriptOS and **drag a `.py` or `.R` file** onto the window (or use **File → Open**).
+1. Start ScriptOS and **drag a `.py` or `.R` file** onto the window (or use **File → Load Script…**).
 2. Read the **analysis card**: it lists the script's parameters and any missing packages.
 3. Fill in the fields, then click **Run**.
 4. Watch the **Logs** tab live; results appear in the **Files** tab.
@@ -312,4 +326,10 @@ the menu bar. ScriptOS offers to restart so the change applies cleanly.
 
 ## Example scripts and presets
 
-**File → Load Example** opens a script shipped with ScriptOS (`hello_stats`, a dependency-free demo, and the `reliontree_tree` wrapper, which needs reliontree installed). With a script loaded, **File → Presets → Save current form as…** stores the filled-in form under a name; the same menu lists saved presets for that script and fills the form when you pick one. Presets live in `~/.scriptos/presets.json`.
+**File → Load Example** opens a script shipped with ScriptOS (`hello_stats`, a dependency-free demo, and the `reliontree_tree` wrapper, which needs reliontree installed).
+
+With a script loaded, **File → Presets → Save current form as…** stores the filled-in form under a name you enter. The same menu lists the saved presets for that script; picking one fills the form. Presets are kept per script (bound to its file path, so a moved script starts with none) in `~/.scriptos/presets.json`. Deleting or renaming a preset is not possible yet.
+
+## For developers
+
+Tests (`pytest`) run in CI on macOS, Windows and Ubuntu (`.github/workflows/tests.yml`). Pushing a `v*` tag builds the macOS, Windows and Linux packages and creates the GitHub Release as a **draft**; publish it by hand after checking the files.
