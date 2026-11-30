@@ -9,8 +9,8 @@ venv/
 # Build artifacts (PyInstaller / DMG)
 build/
 dist/
-ScriptOS.spec
-ScriptOS.dmg
+/ScriptOS.spec
+/ScriptOS.dmg
 
 # Test run output
 tests/fixtures/runs/
@@ -28,3 +28,12 @@ site/
 .idea/
 .DS_Store
 
+
+# Local notes and AI-assistant files (never published)
+CLAUDE*.md
+AGENTS.md
+BAUPLAN.md
+NOTES*.md
+*.local.md
+.claude/
+.env

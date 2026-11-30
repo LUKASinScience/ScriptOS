@@ -2,7 +2,10 @@
 site_name = "ScriptOS"
 site_description = "Turn a Python or R script into a validated, reproducible desktop app — no terminal required."
 site_author = "Lukas W. Bauer"
+repo_url = "https://github.com/LUKASinScience/ScriptOS"
+repo_name = "LUKASinScience/ScriptOS"
 extra_css = ["assets/extra.css"]
+extra_javascript = ["assets/os-detect.js"]
 
 nav = [
   { "Guide" = "index.md" },
@@ -16,6 +19,7 @@ features = [
   "navigation.top",
   "navigation.sections",
   "content.code.copy",
+  "content.tabs.link",
   "search.highlight",
 ]
 
@@ -36,3 +40,7 @@ toc.permalink = true
 pymdownx.highlight.anchor_linenums = true
 pymdownx.superfences = {}
 pymdownx.tabbed.alternate_style = true
+md_in_html = {}
+pymdownx.details = {}
+pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
+pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"

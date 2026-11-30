@@ -2,3 +2,20 @@
 .md-typeset h1 { font-weight: 700; }
 .md-typeset .md-button { margin: .2rem .4rem .8rem 0; }
 .md-typeset img { border-radius: 8px; }
+
+/* OS download buttons */
+.os-downloads { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 .3rem; }
+.md-typeset .os-downloads .md-button { margin: 0; border-radius: 999px; }
+.md-typeset .os-downloads .os-btn.os-detected { background: var(--md-primary-fg-color); border-color: var(--md-primary-fg-color); color: #fff; }
+.md-typeset .os-req { font-size: .7rem; opacity: .75; margin-top: .3rem; }
+
+/* Pill-style content tabs */
+.md-typeset .tabbed-set > .tabbed-labels { box-shadow: none; gap: .4rem; padding: .2rem 0 .6rem; }
+.md-typeset .tabbed-set > .tabbed-labels > label { border: 1px solid var(--md-default-fg-color--lightest); border-radius: 999px; padding: .3rem .9rem; font-size: .75rem; line-height: 1.4; width: auto; font-weight: 600; }
+.md-typeset .tabbed-set > .tabbed-labels > label:hover { border-color: var(--md-primary-fg-color); }
+.md-typeset .tabbed-labels::before, .md-typeset .tabbed-labels::after, .md-typeset .tabbed-labels > label::after { display: none !important; }
+.md-typeset .tabbed-alternate.tabbed-set > input:nth-child(1):checked ~ .tabbed-labels > :nth-child(1),
+.md-typeset .tabbed-alternate.tabbed-set > input:nth-child(2):checked ~ .tabbed-labels > :nth-child(2),
+.md-typeset .tabbed-alternate.tabbed-set > input:nth-child(3):checked ~ .tabbed-labels > :nth-child(3),
+.md-typeset .tabbed-alternate.tabbed-set > input:nth-child(4):checked ~ .tabbed-labels > :nth-child(4) {
+  background: var(--md-primary-fg-color); border-color: var(--md-primary-fg-color); color: #fff; }

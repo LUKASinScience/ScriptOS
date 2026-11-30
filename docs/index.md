@@ -2,8 +2,17 @@
 
 **Run Python and R scripts like a real app — no terminal, no setup headaches.**
 
-[Download](https://github.com/LUKASinScience/ScriptOS/releases/latest){ .md-button .md-button--primary target="_blank" rel="noopener" }
-[Quick start](#your-first-run-in-2-minutes){ .md-button }
+<div class="os-downloads" markdown>
+
+[:material-apple: Download for macOS](https://github.com/LUKASinScience/ScriptOS/releases/latest/download/ScriptOS.dmg){ .md-button .os-btn data-os="mac" }
+[:material-microsoft-windows: Download for Windows](https://github.com/LUKASinScience/ScriptOS/releases/latest/download/ScriptOS-windows.zip){ .md-button .os-btn data-os="windows" }
+[:material-linux: Download for Linux](https://github.com/LUKASinScience/ScriptOS/releases/latest/download/ScriptOS-linux.tar.gz){ .md-button .os-btn data-os="linux" }
+
+</div>
+
+<p class="os-req">macOS: Apple Silicon (M1 or newer), macOS 15 or newer · Windows: 10 or 11, 64-bit · Linux: experimental</p>
+
+[Quick start](#your-first-run-in-2-minutes) · [All versions](https://github.com/LUKASinScience/ScriptOS/releases){ target="_blank" rel="noopener" }
 
 ![ScriptOS running on macOS](assets/macbook-mockup.png)
 
@@ -17,104 +26,73 @@
 
 ## Installing and starting ScriptOS
 
-Grab the latest version from the
-[ScriptOS Releases page](https://github.com/LUKASinScience/ScriptOS/releases/latest){ target="_blank" rel="noopener" }
-(a new tab opens — come back here when you're done), then follow the steps for your system.
+Pick your system. You don't need a terminal for any of this.
 
-=== "macOS (installed)"
+=== "macOS"
 
-    1. On the Releases page, under **Assets**, click **`ScriptOS.dmg`** to download it.
-    2. Open the downloaded file (double-click it in your *Downloads* folder). A window appears
-       showing the ScriptOS icon and an *Applications* folder.
-    3. **Drag the ScriptOS icon onto the Applications folder.** Wait for the copy to finish,
-       then eject the disk image (right-click → *Eject*).
+    **You need:** a Mac with Apple Silicon (M1, M2, M3 or newer) and macOS 15 or newer.
+    Not sure? Click the Apple menu  → **About This Mac**: it shows "Chip: Apple M…" and the macOS version.
+
+    1. Click **Download for macOS** at the top of this page. The file **`ScriptOS.dmg`** lands in your *Downloads* folder.
+    2. Double-click **`ScriptOS.dmg`**. A window appears with the ScriptOS icon and an *Applications* folder.
+    3. **Drag the ScriptOS icon onto the Applications folder.** Wait until copying is done,
+       then close the window and eject the disk (right-click it on the desktop → *Eject*).
     4. Open **Applications** and double-click **ScriptOS** — or press **Cmd + Space**, type
-       "ScriptOS" and hit Return.
+       "ScriptOS" and press Return.
 
-    !!! note "First launch: \"ScriptOS can't be opened\""
-        macOS is cautious with apps downloaded outside the App Store. If you see this warning,
-        **right-click ScriptOS → Open → Open** once. After that it starts normally. Details:
-        [Apple: open an app from an unidentified developer](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unidentified-developer-mh40616/mac){ target="_blank" rel="noopener" }.
+    !!! note "First start: \"ScriptOS can't be opened\""
+        macOS is careful with apps that don't come from the App Store. If you see this message,
+        **right-click ScriptOS → Open → Open**. You only need to do this once.
+        [Apple's help page](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unidentified-developer-mh40616/mac){ target="_blank" rel="noopener" }
 
-=== "macOS (Homebrew)"
+        <!-- TODO screenshot: assets/shots/first-start-mac.png (Gatekeeper dialog) -->
 
-    On an Apple Silicon Mac with [Homebrew](https://brew.sh):
+    ??? tip "Alternative for Homebrew users"
+        If you already use [Homebrew](https://brew.sh){ target="_blank" rel="noopener" }:
 
-    ```bash
-    brew install --cask LUKASinScience/tap/scriptos
-    ```
+        ```bash
+        brew install --cask LUKASinScience/tap/scriptos
+        ```
 
-    This installs the same app as the `.dmg`. The first-start note above applies as well: right-click
-    **ScriptOS → Open → Open** once. Update with `brew upgrade --cask scriptos`.
+        Same app as the `.dmg`; update with `brew upgrade --cask scriptos`.
 
-=== "Command line only (pip)"
+=== "Windows"
 
-    The command-line companion (`scriptos list`, `scriptos run`, saved environments and directories) is a
-    Python package. It needs Python 3.11 or newer:
+    **You need:** Windows 10 or 11 (64-bit).
 
-    ```bash
-    pipx install scriptos
-    pipx install "scriptos[gui]"    # optional: also the desktop app, start it with: scriptos-gui
-    ```
+    1. Click **Download for Windows** at the top of this page. The file **`ScriptOS-windows.zip`** lands in your *Downloads* folder.
+    2. **Right-click** the file → **Extract All…** → **Extract**. A new folder opens.
+       (Don't start ScriptOS from inside the zip — it won't work properly.)
+    3. Move the folder somewhere permanent, for example *Documents*.
+    4. Open the folder and double-click **`ScriptOS.exe`**.
+       Tip: right-click it → **Send to → Desktop (create shortcut)** for a desktop icon.
 
-=== "Windows (installed)"
-
-    1. On the [Releases page](https://github.com/LUKASinScience/ScriptOS/releases/latest){ target="_blank" rel="noopener" },
-       under **Assets**, click **`ScriptOS-windows.zip`** to download it.
-    2. Right-click the downloaded file → **Extract All…** and pick any folder
-       (for example *Documents*). Don't run it from inside the zip.
-    3. Open the new folder and double-click **`ScriptOS.exe`**.
-
-    !!! note "First launch: \"Windows protected your PC\""
+    !!! note "First start: \"Windows protected your PC\""
         Click **More info → Run anyway**. You only need to do this once.
+
+        <!-- TODO screenshot: assets/shots/first-start-windows.png (SmartScreen dialog) -->
 
 === "Linux"
 
     !!! warning "Experimental"
-        The Linux desktop build is experimental and has not been tested on a real Linux
-        distribution yet. It is only smoke-tested (starts without crashing) in CI.
+        The Linux app has only been tested automatically (it starts without crashing), not yet
+        on a real Linux desktop. Please report problems on
+        [GitHub](https://github.com/LUKASinScience/ScriptOS/issues){ target="_blank" rel="noopener" }.
 
-    **Command line (recommended):** `pipx install scriptos` (Python 3.11 or newer, see above).
-
-    **Desktop build:**
-
-    1. On the [Releases page](https://github.com/LUKASinScience/ScriptOS/releases/latest){ target="_blank" rel="noopener" },
-       under **Assets**, download **`ScriptOS-linux.tar.gz`**.
-    2. Extract it (`tar -xzf ScriptOS-linux.tar.gz`) and start it with `./ScriptOS/ScriptOS`.
-    3. If it does not start, install the Qt system libraries. On Debian/Ubuntu:
+    1. Click **Download for Linux** at the top of this page (`ScriptOS-linux.tar.gz`).
+    2. Extract it: right-click → *Extract Here* in your file manager, or `tar -xzf ScriptOS-linux.tar.gz`.
+    3. Open the new **ScriptOS** folder and start **`ScriptOS`** (or `./ScriptOS/ScriptOS` in a terminal).
+    4. If it doesn't start, install the Qt system libraries. On Debian/Ubuntu:
 
         ```bash
         sudo apt-get install libxcb-cursor0 libxkbcommon-x11-0 libxcb-icccm4 libxcb-image0 \
           libxcb-keysyms1 libxcb-render-util0 libxcb-shape0 libegl1
         ```
 
-=== "Build it yourself"
+Use the **house icon** (top left) any time to get back to your loaded script — it works from
+anywhere, including the Environments page.
 
-    Only needed if you want to compile ScriptOS from the source code.
-    First [download or clone the repository](https://github.com/LUKASinScience/ScriptOS){ target="_blank" rel="noopener" },
-    then open a terminal in its folder.
-
-    ```bash
-    ./build.sh          # macOS: produces dist/ScriptOS.app
-    ./make_dmg.sh        # macOS: produces ScriptOS.dmg
-    ```
-
-    On Windows, run `build_windows.bat` — see
-    [BUILD_WINDOWS.md](https://github.com/LUKASinScience/ScriptOS/blob/main/BUILD_WINDOWS.md){ target="_blank" rel="noopener" }.
-
-=== "Developer mode"
-
-    Only needed if you're changing ScriptOS's own code — end users never do this.
-    Requires [Python 3](https://www.python.org/downloads/){ target="_blank" rel="noopener" }.
-
-    ```bash
-    python3 -m venv .venv
-    .venv/bin/pip install PySide6 cryptography pytest
-    .venv/bin/python -m scriptos.main
-    ```
-
-Whichever way you start it, use the **house icon** (top left) any time to get back to
-your loaded script — it works from anywhere, including the Environments page.
+Want the command line, the source code or a development setup? See [For developers](#for-developers).
 
 ## Your first run in 2 minutes
 
@@ -125,8 +103,7 @@ your loaded script — it works from anywhere, including the Environments page.
 3. Fill in the fields, then click **Run**.
 4. Watch the **Logs** tab live; results appear in the **Files** tab.
 
-No script at hand? The [repository](https://github.com/LUKASinScience/ScriptOS/tree/main/tests/fixtures){ target="_blank" rel="noopener" }
-contains small example scripts in `tests/fixtures/` — the walkthrough below uses them.
+No script at hand? **File → Load Example** opens a small demo script that ships with ScriptOS.
 
 ## Walkthrough: the basics
 
@@ -301,19 +278,48 @@ type = "float"
 
 ## Installing R
 
-ScriptOS detects whether `Rscript` is on your system and tells you how to fix it if not:
+Only needed for `.R` scripts. ScriptOS checks whether R (`Rscript`) is installed and tells you if it is missing.
 
-```bash
-brew install r
-Rscript -e 'install.packages("optparse", repos="https://cloud.r-project.org")'
-```
+=== "macOS"
 
-`optparse` is what ScriptOS's R parameter discovery looks for (`make_option()` calls).
+    Download the installer for Apple Silicon from [CRAN](https://cloud.r-project.org/bin/macosx/){ target="_blank" rel="noopener" }
+    and double-click it. Homebrew users: `brew install r`.
+
+=== "Windows"
+
+    Download **base R** from [CRAN](https://cloud.r-project.org/bin/windows/base/){ target="_blank" rel="noopener" },
+    run the installer and keep the default settings. Restart ScriptOS afterwards.
+
+=== "Linux"
+
+    ```bash
+    sudo apt-get install r-base     # Debian/Ubuntu
+    ```
+
+ScriptOS reads an R script's parameters from `optparse` (`make_option()` calls). If a script needs it,
+install it once from R: `install.packages("optparse")`.
 
 ## Appearance
 
 **Light mode is the default.** Switch via **View → Appearance → Dark / Light** in
 the menu bar. ScriptOS offers to restart so the change applies cleanly.
+
+## Uninstalling
+
+=== "macOS"
+
+    Drag **ScriptOS** from *Applications* to the Trash. Your environments, presets and the secrets
+    wallet stay in the hidden folder `~/.scriptos`; delete it too if you want everything gone.
+    Homebrew: `brew uninstall --cask --zap scriptos`.
+
+=== "Windows"
+
+    Delete the ScriptOS folder (and the desktop shortcut, if you made one). Your data stays in
+    `%USERPROFILE%\.scriptos`; delete that folder too if you want everything gone.
+
+=== "Linux"
+
+    Delete the extracted ScriptOS folder. Your data stays in `~/.scriptos`.
 
 ## What ScriptOS is not
 
@@ -332,4 +338,43 @@ With a script loaded, **File → Presets → Save current form as…** stores th
 
 ## For developers
 
-Tests (`pytest`) run in CI on macOS, Windows and Ubuntu (`.github/workflows/tests.yml`). Pushing a `v*` tag builds the macOS, Windows and Linux packages and creates the GitHub Release as a **draft**; publish it by hand after checking the files.
+Nothing in this section is needed to use ScriptOS.
+
+=== "Command line (pip)"
+
+    The `scriptos` command-line tool (`scriptos list`, `scriptos run`, saved environments) is a
+    Python package and needs Python 3.11 or newer:
+
+    ```bash
+    pipx install scriptos
+    pipx install "scriptos[gui]"    # optional: also the desktop app, start it with: scriptos-gui
+    ```
+
+=== "Build it yourself"
+
+    [Download or clone the repository](https://github.com/LUKASinScience/ScriptOS){ target="_blank" rel="noopener" },
+    then open a terminal in its folder:
+
+    ```bash
+    ./build.sh          # macOS: produces dist/ScriptOS.app
+    ./make_dmg.sh       # macOS: produces ScriptOS.dmg
+    ```
+
+    On Windows, run `build_windows.bat` — see
+    [BUILD_WINDOWS.md](https://github.com/LUKASinScience/ScriptOS/blob/main/BUILD_WINDOWS.md){ target="_blank" rel="noopener" }.
+
+=== "Developer mode"
+
+    For changing ScriptOS's own code. Requires [Python 3](https://www.python.org/downloads/){ target="_blank" rel="noopener" }.
+
+    ```bash
+    python3 -m venv .venv
+    .venv/bin/pip install PySide6 cryptography pytest
+    .venv/bin/python -m scriptos.main
+    ```
+
+=== "Tests and releases"
+
+    Tests (`pytest`) run in CI on macOS, Windows and Ubuntu (`.github/workflows/tests.yml`). Pushing a
+    `v*` tag builds the macOS, Windows and Linux packages and creates the GitHub Release as a
+    **draft**; publish it by hand after checking the files.
