@@ -11,7 +11,7 @@ from pathlib import Path
 
 from PySide6.QtCore import QUrl
 from PySide6.QtGui import QAction, QActionGroup, QDesktopServices, QKeySequence
-from PySide6.QtWidgets import QFileDialog, QHBoxLayout, QMainWindow, QMessageBox, QPushButton, QStackedWidget, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QFileDialog, QHBoxLayout, QInputDialog, QMainWindow, QMessageBox, QPushButton, QStackedWidget, QVBoxLayout, QWidget
 
 from scriptos.discovery.tool_definition import shipped_definitions
 from scriptos.gui.icons import lucide_icon
@@ -20,6 +20,7 @@ from scriptos.gui.pages.environments_page import EnvironmentsPage
 from scriptos.gui.pages.workflows_page import WorkflowsPage
 from scriptos.gui.pages.workspace_page import WorkspacePage
 from scriptos.gui.theme import COLORS, STYLESHEET, THEME_NAME, save_theme_name
+from scriptos.storage.examples import list_examples, list_presets, save_preset
 from scriptos.storage.recent_tools import load_recent
 
 _EMPTY, _WORKSPACE, _ENVIRONMENTS, _WORKFLOWS = range(4)
@@ -90,6 +91,11 @@ class AppWindow(QMainWindow):
         tools_menu = file_menu.addMenu("Tool Definitions")
         for name, path in shipped_definitions().items():
             tools_menu.addAction(name, lambda p=str(path): self.open_script(p))
+        examples_menu = file_menu.addMenu("Load Example")
+        for name, path in list_examples().items():
+            examples_menu.addAction(name, lambda p=str(path): self.open_script(p))
+        self.presets_menu = file_menu.addMenu("Presets")
+        self.presets_menu.aboutToShow.connect(self._refresh_presets_menu)
         self.recent_menu = file_menu.addMenu("Recent Scripts")
         self.refresh_recent_menu()
 
@@ -127,6 +133,22 @@ class AppWindow(QMainWindow):
         about_action = QAction("About ScriptOS", self)
         about_action.triggered.connect(self._show_about)
         help_menu.addAction(about_action)
+
+    def _refresh_presets_menu(self):
+        self.presets_menu.clear()
+        page = self.workspace_page
+        if not page.tool:
+            self.presets_menu.addAction("Load a script first").setEnabled(False)
+            return
+        key = page.tool.script_path
+        self.presets_menu.addAction("Save current form as…", lambda: self._save_preset(key))
+        for name, values in list_presets(key).items():
+            self.presets_menu.addAction(name, lambda v=values: page.apply_values(v))
+
+    def _save_preset(self, key):
+        name, ok = QInputDialog.getText(self, "Save preset", "Preset name:")
+        if ok and name.strip():
+            save_preset(key, name.strip(), self.workspace_page._values())
 
     def refresh_recent_menu(self):
         self.recent_menu.clear()

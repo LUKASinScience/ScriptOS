@@ -309,3 +309,7 @@ the menu bar. ScriptOS offers to restart so the change applies cleanly.
 - Never touches your OS keychain — the secrets wallet is entirely local to `~/.scriptos`
 - Not a security sandbox — the risk scan and resource limits are heads-ups and
   safety nets, not isolation; only run scripts from sources you trust
+
+## Example scripts and presets
+
+**File → Load Example** opens a script shipped with ScriptOS (`hello_stats`, a dependency-free demo, and the `reliontree_tree` wrapper, which needs reliontree installed). With a script loaded, **File → Presets → Save current form as…** stores the filled-in form under a name; the same menu lists saved presets for that script and fills the form when you pick one. Presets live in `~/.scriptos/presets.json`.

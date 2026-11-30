@@ -541,6 +541,11 @@ class WorkspacePage(QWidget):
     def _values(self) -> dict:
         return {name: field.text() for name, field in self.inputs.items()}
 
+    def apply_values(self, values: dict):
+        for name, text in values.items():
+            if name in self.inputs:
+                self.inputs[name].setText(text)
+
     def _refresh(self):
         if not self.tool:
             return
