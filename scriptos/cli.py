@@ -95,6 +95,14 @@ def cmd_tool_list(args):
         print(f"{name}  ({path})")
 
 
+def _ask(prompt: str) -> str:
+    """Answer to a yes/no prompt; no input (EOF) counts as "no". Windows reports NUL as a terminal."""
+    try:
+        return input(prompt).strip().lower()
+    except EOFError:
+        return ""
+
+
 def cmd_tool_run(args):
     path = resolve_definition(args.definition)
     if not path:
@@ -119,7 +127,7 @@ def cmd_tool_run(args):
         return
     if tool.needs_confirmation and not args.yes:
         # a definition from outside ScriptOS can name any program: ask before running it
-        if not sys.stdin.isatty() or input(f"Run '{tool.executable}' as shown above? [y/N] ").strip().lower() != "y":
+        if not sys.stdin.isatty() or _ask(f"Run '{tool.executable}' as shown above? [y/N] ") != "y":
             print("Not run (needs confirmation: use --yes for a definition you trust).", file=sys.stderr)
             sys.exit(1)
     sys.exit(subprocess.run(command).returncode)
