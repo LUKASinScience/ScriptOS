@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from app.execution.executor import run_tool
+from scriptos.execution.executor import run_tool
 
 
 def test_memory_limit_kills_runaway_script(tmp_path):

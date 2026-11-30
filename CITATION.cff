@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use ScriptOS, please cite it as below."
+title: "ScriptOS"
+type: software
+authors:
+  - family-names: Bauer
+    given-names: Lukas W.
+repository-code: "https://github.com/LUKASinScience/ScriptOS"
+url: "https://lukasinscience.github.io/ScriptOS/"
+license: MIT
+version: "0.3.0"
+# TODO(release): set date-released to the actual 0.3.0 release date (YYYY-MM-DD) before publishing
+date-released: "TODO"
+abstract: "Turn a Python or R command-line script into a validated, reproducible desktop app, with no terminal required."
+keywords:
+  - python
+  - r
+  - cli-to-gui
+  - reproducibility

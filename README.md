@@ -24,12 +24,39 @@ Plus, for people who manage more than one script:
 - **Workflows** — chain scripts sequentially, each step's output auto-wired into the next step's input
 - **CLI + Power Terminal** — a `scriptos` command line companion, plus a directory + environment picker that opens a terminal already `cd`'d and `source activate`'d
 
+## Tool definitions (programs without argparse)
+
+Many command-line programs (`samtools`, `gmx`, the RELION tools, ...) are not Python scripts, so ScriptOS cannot read their flags from code. A **tool definition** is a small text file in TOML format that lists the flags by hand. ScriptOS then gives you the same form, live command preview and validation as for a script.
+
+```toml
+[tool]
+name = "relion_mask_create"
+executable = "relion_mask_create"   # found on PATH, or a full path
+
+[[flags]]
+flag = "--i"
+type = "file_in"                    # file_in, file_out, directory, int, float, bool, choice, str
+help = "Input map"
+required = true
+
+[[flags]]
+flag = "--ini_threshold"
+type = "float"
+```
+
+- **Load it:** `File > Load Script` (or drop the `.toml` on the window), or on the command line `scriptos tool run my.toml --set i=map.mrc` (add `--dry-run` to only print the command).
+- **Where definitions live:** seven RELION definitions ship inside the package (`File > Tool Definitions`, or `scriptos tool list`). Your own files can be anywhere; ScriptOS never writes next to them, run logs go to `~/ScriptOS_runs`.
+- **Safety:** a definition can name any program, so one that does not ship with ScriptOS needs your confirmation before it runs (dialog in the app, `--yes` on the command line). Programs are started as an argument list, never through a shell.
+- **No definition yet?** `scriptos tool from-help <program> --yes` drafts one from the `--help` text. It is a heuristic starting point; check the result.
+
 ## Installing
 
 Grab the latest build from **[Releases](../../releases/latest)** — no Python, no terminal:
 
-- **macOS:** download `ScriptOS.dmg`, open it, drag ScriptOS into Applications
+- **macOS:** download `ScriptOS.dmg`, open it, drag ScriptOS into Applications. The app is not signed with an Apple developer certificate yet, so on the first start right-click ScriptOS in Applications, choose **Open**, then **Open** again.
+- **macOS with Homebrew** (Apple Silicon): `brew install --cask LUKASinScience/tap/scriptos`
 - **Windows:** download `ScriptOS-windows.zip`, unzip it, run `ScriptOS.exe`
+- **Command line only (any system with Python 3.11+):** `pipx install scriptos`; add the desktop app with `pipx install "scriptos[gui]"` and start it with `scriptos-gui`
 
 Releases are built automatically by [`.github/workflows/release.yml`](.github/workflows/release.yml)
 whenever a `v*` tag is pushed. To build a copy yourself instead, see
@@ -40,7 +67,7 @@ whenever a `v*` tag is pushed. To build a copy yourself instead, see
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install -e . PySide6 cryptography psutil pytest
-.venv/bin/python -m app.main
+.venv/bin/python -m scriptos.main
 .venv/bin/python -m pytest tests/ -q
 ```
 

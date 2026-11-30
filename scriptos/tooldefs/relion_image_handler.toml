@@ -1,0 +1,101 @@
+# Flags checked against the option definitions in the public RELION source (github.com/3dem/relion, master, 2026-10-18);
+# defaults are given in the help text only and are not passed unless you fill the field.
+
+[tool]
+name = "relion_image_handler"
+executable = "relion_image_handler"
+description = "Filter, rescale, resize, flip or do arithmetic on maps and images (small selection of the many options)."
+docs_url = "https://relion.readthedocs.io/en/release-5.0/Reference/index.html"
+
+[[flags]]
+flag = "--i"
+type = "file_in"
+label = "Input"
+help = "Input STAR file, image (.mrc) or movie/stack (.mrcs)"
+required = true
+
+[[flags]]
+flag = "--o"
+type = "file_out"
+label = "Output"
+help = "Output name (for STAR input: string inserted before each image's extension)"
+
+[[flags]]
+flag = "--angpix"
+type = "float"
+help = "Pixel size (A)"
+
+[[flags]]
+flag = "--lowpass"
+type = "float"
+help = "Low-pass filter frequency (A)"
+
+[[flags]]
+flag = "--highpass"
+type = "float"
+help = "High-pass filter frequency (A)"
+
+[[flags]]
+flag = "--bfactor"
+type = "float"
+help = "Apply a B-factor (A^2)"
+
+[[flags]]
+flag = "--rescale_angpix"
+type = "float"
+help = "Scale input image(s) to this new pixel size (A)"
+
+[[flags]]
+flag = "--new_box"
+type = "int"
+help = "Resize the image(s) to this new box size (pixels)"
+
+[[flags]]
+flag = "--force_header_angpix"
+type = "float"
+help = "Change the pixel size in the header (A) without scaling"
+
+[[flags]]
+flag = "--multiply_constant"
+type = "float"
+help = "Multiply pixel values by this constant"
+
+[[flags]]
+flag = "--sym"
+type = "str"
+help = "Symmetrise a 3D map with this point group (e.g. D6)"
+
+[[flags]]
+flag = "--flipX"
+type = "bool"
+help = "Flip (mirror) in the X direction"
+
+[[flags]]
+flag = "--flipY"
+type = "bool"
+help = "Flip (mirror) in the Y direction"
+
+[[flags]]
+flag = "--flipZ"
+type = "bool"
+help = "Flip (mirror) a 3D map in the Z direction"
+
+[[flags]]
+flag = "--invert_hand"
+type = "bool"
+help = "Invert hand by flipping X (preserves the symmetry origin)"
+
+[[flags]]
+flag = "--stats"
+type = "bool"
+help = "Calculate per-image statistics"
+
+[[flags]]
+flag = "--fsc"
+type = "file_in"
+help = "Calculate the FSC curve of the input image with this image"
+
+[[flags]]
+flag = "--float16"
+type = "bool"
+help = "Write half-precision floats (MRC mode 12) instead of 32 bit"

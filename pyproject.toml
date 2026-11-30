@@ -1,17 +1,55 @@
-[project]
-name = "scientific-tool-wrapper"
-version = "0.2.0"
-requires-python = ">=3.11"
-
-[project.scripts]
-scriptos = "app.cli:main"
-
 [build-system]
-requires = ["setuptools"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
+[project]
+name = "scriptos"
+version = "0.3.0"
+description = "Command-line companion of ScriptOS: turn Python and R scripts into validated, reproducible tools, from the terminal or the desktop app."
+readme = "PYPI_README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Lukas W. Bauer" }]
+keywords = ["scripts", "argparse", "optparse", "cli-to-gui", "reproducibility", "research-software", "environments", "python", "r"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Science/Research",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Software Development :: User Interfaces",
+]
+dependencies = [
+    "cryptography>=41",
+    "psutil>=5.9",
+]
+
+[project.optional-dependencies]
+# the desktop app itself; the command line works without it
+gui = ["PySide6>=6.6"]
+
+[project.urls]
+Homepage = "https://lukasinscience.github.io/ScriptOS/"
+Source = "https://github.com/LUKASinScience/ScriptOS"
+Issues = "https://github.com/LUKASinScience/ScriptOS/issues"
+
+[project.scripts]
+scriptos = "scriptos.cli:main"
+
+[project.gui-scripts]
+scriptos-gui = "scriptos.main:main"
+
 [tool.setuptools.packages.find]
-include = ["app*"]
+include = ["scriptos*"]
+
+[tool.setuptools.package-data]
+scriptos = ["tooldefs/*.toml"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]

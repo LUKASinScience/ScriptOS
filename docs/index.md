@@ -36,6 +36,27 @@ Grab the latest version from the
         **right-click ScriptOS → Open → Open** once. After that it starts normally. Details:
         [Apple: open an app from an unidentified developer](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unidentified-developer-mh40616/mac){ target="_blank" rel="noopener" }.
 
+=== "macOS (Homebrew)"
+
+    On an Apple Silicon Mac with [Homebrew](https://brew.sh):
+
+    ```bash
+    brew install --cask LUKASinScience/tap/scriptos
+    ```
+
+    This installs the same app as the `.dmg`. The first-start note above applies as well: right-click
+    **ScriptOS → Open → Open** once. Update with `brew upgrade --cask scriptos`.
+
+=== "Command line only (pip)"
+
+    The command-line companion (`scriptos list`, `scriptos run`, saved environments and directories) is a
+    Python package. It needs Python 3.11 or newer:
+
+    ```bash
+    pipx install scriptos
+    pipx install "scriptos[gui]"    # optional: also the desktop app, start it with: scriptos-gui
+    ```
+
 === "Windows (installed)"
 
     1. On the [Releases page](https://github.com/LUKASinScience/ScriptOS/releases/latest){ target="_blank" rel="noopener" },
@@ -69,7 +90,7 @@ Grab the latest version from the
     ```bash
     python3 -m venv .venv
     .venv/bin/pip install PySide6 cryptography pytest
-    .venv/bin/python -m app.main
+    .venv/bin/python -m scriptos.main
     ```
 
 Whichever way you start it, use the **house icon** (top left) any time to get back to
@@ -232,6 +253,31 @@ turning someone else's command-line tool into a form: the wrapper has four flags
 the RELION project, a format drop-down (text, SVG, HTML, JSON) and an output file field. Create an environment, install
 reliontree into it from its GitHub page, pick a RELION project directory and run. With `text` and no output file, the
 job list appears in the log.
+
+## Programs without argparse: tool definitions
+
+Many command-line programs (`samtools`, `gmx`, the RELION tools, ...) are not Python scripts, so ScriptOS cannot read their flags from code. A **tool definition** is a small text file in TOML format that lists the flags by hand. ScriptOS then gives you the same form, live command preview and validation as for a script.
+
+```toml
+[tool]
+name = "relion_mask_create"
+executable = "relion_mask_create"   # found on PATH, or a full path
+
+[[flags]]
+flag = "--i"
+type = "file_in"                    # file_in, file_out, directory, int, float, bool, choice, str
+help = "Input map"
+required = true
+
+[[flags]]
+flag = "--ini_threshold"
+type = "float"
+```
+
+- **Load it:** `File > Load Script` (or drop the `.toml` on the window), or on the command line `scriptos tool run my.toml --set i=map.mrc` (add `--dry-run` to only print the command).
+- **Where definitions live:** seven RELION definitions ship inside the package (`File > Tool Definitions`, or `scriptos tool list`). Your own files can be anywhere; ScriptOS never writes next to them, run logs go to `~/ScriptOS_runs`.
+- **Safety:** a definition can name any program, so one that does not ship with ScriptOS needs your confirmation before it runs (dialog in the app, `--yes` on the command line). Programs are started as an argument list, never through a shell.
+- **No definition yet?** `scriptos tool from-help <program> --yes` drafts one from the `--help` text. It is a heuristic starting point; check the result.
 
 ## Installing R
 

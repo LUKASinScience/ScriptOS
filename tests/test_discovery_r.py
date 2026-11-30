@@ -1,7 +1,7 @@
 from pathlib import Path
 
-from app.core.tool import ParameterType
-from app.discovery.r_parser import parse_r_script
+from scriptos.core.tool import ParameterType
+from scriptos.discovery.r_parser import parse_r_script
 
 FIXTURE = Path(__file__).parent / "fixtures" / "sample_r_script.R"
 

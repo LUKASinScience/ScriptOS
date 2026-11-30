@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from app.discovery.risk_scan import scan_risks
+from scriptos.discovery.risk_scan import scan_risks
 
 FIXTURES = Path(__file__).parent / "fixtures"
 

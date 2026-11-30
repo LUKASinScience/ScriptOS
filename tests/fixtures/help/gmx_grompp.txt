@@ -1,0 +1,30 @@
+OPTIONS
+
+Options to specify input files:
+
+ -f      [<.mdp>]           (grompp.mdp)
+           grompp input file with MD parameters
+ -c      [<.gro/.g96/...>]  (conf.gro)
+           Structure file: gro g96 pdb brk ent esp tpr
+ -r      [<.gro/.g96/...>]  (restraint.gro)  (Opt.)
+           Structure file: gro g96 pdb brk ent esp tpr
+ -p      [<.top>]           (topol.top)
+           Topology file
+ -n      [<.ndx>]           (index.ndx)      (Opt.)
+           Index file
+
+Options to specify output files:
+
+ -o      [<.tpr>]           (topol.tpr)      (Output)
+           Portable xdr run input file
+
+Other options:
+
+ -[no]v                     (no)
+           Be loud and noisy
+ -maxwarn <int>             (0)
+           Number of allowed warnings during input processing. Not for normal use and may generate unstable systems
+ -time   <real>             (-1)
+           Take frame at or first after this time.
+ -[no]renum                 (yes)
+           Renumber atomtypes and minimize number of atomtypes

@@ -1,0 +1,49 @@
+# Flags checked against the option definitions in the public RELION source (github.com/3dem/relion, master, 2026-10-18);
+# defaults are given in the help text only and are not passed unless you fill the field.
+
+[tool]
+name = "relion_particle_subtract"
+executable = "relion_particle_subtract"
+description = "Subtract projections of everything outside a mask from particle images (signal subtraction)."
+docs_url = "https://relion.readthedocs.io/en/release-5.0/Reference/index.html"
+
+[[flags]]
+flag = "--i"
+type = "file_in"
+label = "Optimiser STAR"
+help = "optimiser.star file from the refinement/classification to use"
+required = true
+extensions = ["star"]
+
+[[flags]]
+flag = "--mask"
+type = "file_in"
+help = "3D mask with all density that should be KEPT (not subtracted)"
+extensions = ["mrc"]
+
+[[flags]]
+flag = "--o"
+type = "directory"
+label = "Output directory"
+help = "Output directory name (default: Subtract/)"
+
+[[flags]]
+flag = "--data"
+type = "file_in"
+help = "Particle STAR file, if not all particles of the optimiser are to be used"
+extensions = ["star"]
+
+[[flags]]
+flag = "--recenter_on_mask"
+type = "bool"
+help = "Centre the subtracted particles on the projected centre of mass of the mask"
+
+[[flags]]
+flag = "--new_box"
+type = "int"
+help = "Output size of the subtracted particles (pixels)"
+
+[[flags]]
+flag = "--float16"
+type = "bool"
+help = "Write half-precision floats (MRC mode 12)"

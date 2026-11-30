@@ -1,0 +1,52 @@
+# Flags checked against the option definitions in the public RELION source (github.com/3dem/relion, master, 2026-10-18);
+# defaults are given in the help text only and are not passed unless you fill the field.
+
+[tool]
+name = "relion_particle_symmetry_expand"
+executable = "relion_particle_symmetry_expand"
+description = "Expand a particle STAR file by a point-group or helical symmetry."
+docs_url = "https://relion.readthedocs.io/en/release-5.0/Reference/index.html"
+
+[[flags]]
+flag = "--i"
+type = "file_in"
+label = "Particles STAR"
+help = "Input particle STAR file"
+required = true
+extensions = ["star"]
+
+[[flags]]
+flag = "--o"
+type = "file_out"
+label = "Output STAR"
+help = "Output expanded particle STAR file (default: expanded.star)"
+
+[[flags]]
+flag = "--sym"
+type = "str"
+help = "Symmetry point group (default C1)"
+
+[[flags]]
+flag = "--helix"
+type = "bool"
+help = "Do helical symmetry expansion"
+
+[[flags]]
+flag = "--twist"
+type = "float"
+help = "Helical twist (deg)"
+
+[[flags]]
+flag = "--rise"
+type = "float"
+help = "Helical rise (A)"
+
+[[flags]]
+flag = "--asu"
+type = "int"
+help = "Number of asymmetrical units to expand"
+
+[[flags]]
+flag = "--angpix"
+type = "float"
+help = "Pixel size (A)"

@@ -5,6 +5,6 @@ setlocal
 
 python -m venv .venv
 .venv\Scripts\pip install -q PySide6 cryptography psutil pyinstaller -e .
-.venv\Scripts\pyinstaller --windowed --name ScriptOS --icon app_icon.ico --noconfirm app\main.py
+.venv\Scripts\pyinstaller --windowed --name ScriptOS --icon app_icon.ico --noconfirm scriptos\main.py
 
 echo Built: dist\ScriptOS\ScriptOS.exe

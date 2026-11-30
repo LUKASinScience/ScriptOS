@@ -1,0 +1,126 @@
+# Flags checked against the option definitions in the public RELION source (github.com/3dem/relion, master, 2026-10-18);
+# defaults are given in the help text only and are not passed unless you fill the field.
+
+[tool]
+name = "relion_postprocess"
+executable = "relion_postprocess"
+description = "Mask, FSC and sharpen two RELION half maps (the command behind the PostProcess job)."
+docs_url = "https://relion.readthedocs.io/en/release-5.0/SPA_tutorial/Mask.html"
+
+[[flags]]
+flag = "--i"
+type = "file_in"
+label = "Half map 1"
+help = "Input name of half1, e.g. run_half1_class001_unfil.mrc"
+required = true
+extensions = ["mrc"]
+
+[[flags]]
+flag = "--i2"
+type = "file_in"
+label = "Half map 2"
+help = "Input name of half2 (default: replaces half1 in --i with half2)"
+extensions = ["mrc"]
+
+[[flags]]
+flag = "--o"
+type = "str"
+label = "Output rootname"
+help = "Output rootname (default: postprocess)"
+
+[[flags]]
+flag = "--angpix"
+type = "float"
+help = "Pixel size in Angstroms (default: from the map header)"
+
+[[flags]]
+flag = "--mask"
+type = "file_in"
+help = "User-provided mask (1 = protein, 0 = solvent, values in [0,1])"
+extensions = ["mrc"]
+
+[[flags]]
+flag = "--auto_mask"
+type = "bool"
+help = "Perform automated masking, based on a density threshold"
+
+[[flags]]
+flag = "--inimask_threshold"
+type = "float"
+help = "Density at which to threshold the map for the initial seed mask (default 0.02)"
+
+[[flags]]
+flag = "--extend_inimask"
+type = "float"
+help = "Number of pixels to extend the initial seed mask (default 3)"
+
+[[flags]]
+flag = "--width_mask_edge"
+type = "float"
+help = "Width of the raised cosine soft mask edge, in pixels (default 6)"
+
+[[flags]]
+flag = "--force_mask"
+type = "bool"
+help = "Use the mask even when the masked resolution is worse than the unmasked"
+
+[[flags]]
+flag = "--auto_bfac"
+type = "bool"
+help = "Automated B-factor determination (Rosenthal and Henderson, 2003)"
+
+[[flags]]
+flag = "--autob_lowres"
+type = "float"
+help = "Lowest resolution (A) to include in fitting of the B-factor (default 10)"
+
+[[flags]]
+flag = "--autob_highres"
+type = "float"
+help = "Highest resolution (A) to include in fitting of the B-factor (default 0)"
+
+[[flags]]
+flag = "--adhoc_bfac"
+type = "float"
+help = "User-provided B-factor (A^2) for map sharpening, e.g. -400"
+
+[[flags]]
+flag = "--mtf"
+type = "file_in"
+help = "STAR file with the MTF curve of the detector"
+extensions = ["star"]
+
+[[flags]]
+flag = "--mtf_angpix"
+type = "float"
+help = "Pixel size in the original micrographs/movies (A)"
+
+[[flags]]
+flag = "--low_pass"
+type = "float"
+help = "Resolution (A) to low-pass filter the final map (0 disables, negative: FSC=0.143)"
+
+[[flags]]
+flag = "--skip_fsc_weighting"
+type = "bool"
+help = "Do not use FSC-weighting in the sharpening process"
+
+[[flags]]
+flag = "--molweight"
+type = "float"
+help = "Molecular weight (kDa) of ordered protein mass"
+
+[[flags]]
+flag = "--half_maps"
+type = "bool"
+help = "Write post-processed half maps for validation"
+
+[[flags]]
+flag = "--locres"
+type = "bool"
+help = "Perform local resolution estimation"
+
+[[flags]]
+flag = "--locres_sampling"
+type = "float"
+help = "Sampling rate (A) of the local-resolution map (default 25)"

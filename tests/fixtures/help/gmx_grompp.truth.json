@@ -1,0 +1,12 @@
+{
+ "-f": "value",
+ "-c": "value",
+ "-r": "value",
+ "-p": "value",
+ "-n": "value",
+ "-o": "value",
+ "-[no]v": "bool",
+ "-maxwarn": "value",
+ "-time": "value",
+ "-[no]renum": "bool"
+}

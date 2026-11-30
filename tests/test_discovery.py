@@ -1,7 +1,7 @@
 from pathlib import Path
 
-from app.core.tool import ParameterType
-from app.discovery.python_parser import parse_python_script
+from scriptos.core.tool import ParameterType
+from scriptos.discovery.python_parser import parse_python_script
 
 FIXTURE = Path(__file__).parent / "fixtures" / "sample_script.py"
 

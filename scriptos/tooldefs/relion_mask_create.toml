@@ -1,0 +1,58 @@
+# Flags checked against the option definitions in the public RELION source (github.com/3dem/relion, master, 2026-10-18);
+# defaults are given in the help text only and are not passed unless you fill the field.
+
+[tool]
+name = "relion_mask_create"
+executable = "relion_mask_create"
+description = "Create a soft-edged 3D mask from a map by thresholding (the command behind the MaskCreate job)."
+docs_url = "https://relion.readthedocs.io/en/release-5.0/SPA_tutorial/Mask.html"
+
+[[flags]]
+flag = "--i"
+type = "file_in"
+label = "Input map"
+help = "Input map to use for thresholding to generate the initial binary mask"
+extensions = ["mrc"]
+
+[[flags]]
+flag = "--o"
+type = "file_out"
+label = "Output mask"
+help = "Output mask (default: mask.mrc)"
+
+[[flags]]
+flag = "--ini_threshold"
+type = "float"
+help = "Initial threshold for binarization (default 0.01)"
+
+[[flags]]
+flag = "--extend_inimask"
+type = "float"
+help = "Extend the initial binary mask by this number of pixels (default 0)"
+
+[[flags]]
+flag = "--width_soft_edge"
+type = "float"
+help = "Width (pixels) of the additional soft edge on the binary mask (default 0)"
+
+[[flags]]
+flag = "--lowpass"
+type = "float"
+help = "Lowpass filter (A) for the input map before binarization (default none)"
+
+[[flags]]
+flag = "--angpix"
+type = "float"
+help = "Pixel size (A) for the lowpass filter"
+
+[[flags]]
+flag = "--invert"
+type = "bool"
+help = "Invert the final mask"
+
+[[flags]]
+flag = "--j"
+type = "int"
+label = "Threads"
+help = "Number of threads (default 1)"
+min = 1
