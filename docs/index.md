@@ -224,6 +224,15 @@ shown in the log. Leave both limit fields blank (the default) to run unrestricte
 This is a safety net for scripts that spiral out of control, not an isolation
 boundary — a script can still do anything your user account can until a limit is hit.
 
+### 11. A real-world example: a RELION job tree
+
+`tests/fixtures/reliontree_tree.py` wraps the `tree` command of
+[reliontree](https://github.com/LUKASinScience/reliontree), a viewer for RELION job lineages. It is a good example of
+turning someone else's command-line tool into a form: the wrapper has four flags, so ScriptOS shows a folder picker for
+the RELION project, a format drop-down (text, SVG, HTML, JSON) and an output file field. Create an environment, install
+reliontree into it from its GitHub page, pick a RELION project directory and run. With `text` and no output file, the
+job list appears in the log.
+
 ## Installing R
 
 ScriptOS detects whether `Rscript` is on your system and tells you how to fix it if not:

@@ -41,3 +41,14 @@ if __name__ == "__main__":
     test_reads_module_docstring_as_description()
     test_detects_non_stdlib_dependencies()
     print("ok")
+
+
+def test_reliontree_wrapper_builds_a_clean_form():
+    """The single-purpose reliontree wrapper (a showcase script) parses into one tidy form: dir in, file out, choice."""
+    tool = parse_python_script(str(Path(__file__).parent / "fixtures" / "reliontree_tree.py"))
+    by_name = {p.name: p for p in tool.parameters}
+    assert list(by_name) == ["project_dir", "job", "format", "output_file"]
+    assert by_name["project_dir"].param_type == ParameterType.DIRECTORY and by_name["project_dir"].required
+    assert by_name["output_file"].param_type == ParameterType.FILE_OUT
+    assert by_name["format"].choices == ["text", "svg", "html", "json"] and by_name["format"].default == "html"
+    assert "reliontree" in [d.name for d in tool.dependencies]
