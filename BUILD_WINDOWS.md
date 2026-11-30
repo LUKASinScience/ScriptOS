@@ -3,7 +3,7 @@
 Most people don't need this — download `ScriptOS-windows.zip` from
 **[Releases](../../releases/latest)**, unzip, and run `ScriptOS.exe`. It's
 built automatically by `.github/workflows/release.yml` on every tagged
-release.
+release (as a draft that the maintainer publishes).
 
 This doc is only for building a copy yourself. PyInstaller doesn't
 cross-compile — a Windows `.exe` can only be built by actually running

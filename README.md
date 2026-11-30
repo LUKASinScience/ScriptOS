@@ -59,7 +59,7 @@ Grab the latest build from **[Releases](../../releases/latest)** — no Python, 
 - **Command line only (any system with Python 3.11+):** `pipx install scriptos`; add the desktop app with `pipx install "scriptos[gui]"` and start it with `scriptos-gui`
 
 Releases are built automatically by [`.github/workflows/release.yml`](.github/workflows/release.yml)
-whenever a `v*` tag is pushed. To build a copy yourself instead, see
+whenever a `v*` tag is pushed; the release is created as a draft and published by hand. Tests run on macOS, Windows and Ubuntu via [`tests.yml`](.github/workflows/tests.yml). To build a copy yourself instead, see
 [`BUILD_WINDOWS.md`](BUILD_WINDOWS.md) (Windows) or run `./build.sh && ./make_dmg.sh` (macOS).
 
 ## Developing

@@ -58,9 +58,15 @@ jobs:
       contents: write
     steps:
       - uses: actions/download-artifact@v4
-      - name: Publish release
-        uses: softprops/action-gh-release@v2
         with:
-          files: |
-            ScriptOS.dmg/ScriptOS.dmg
-            ScriptOS-windows.zip/ScriptOS-windows.zip
+          path: dist
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mapfile -t FILES < <(find dist -type f)
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "${FILES[@]}" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "${FILES[@]}" --draft --generate-notes
+          fi
