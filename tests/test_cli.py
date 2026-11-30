@@ -1,3 +1,4 @@
+from pathlib import Path
 import subprocess
 import sys
 
@@ -43,7 +44,7 @@ def test_dir_new_and_list_roundtrip():
             capture_output=True, text=True,
         )
         assert result.returncode == 0
-        assert dir_wallet.get_path(_TEST_DIR_NAME).endswith("tests/fixtures")
+        assert Path(dir_wallet.get_path(_TEST_DIR_NAME)).parts[-2:] == ("tests", "fixtures")
 
         result = subprocess.run(
             [sys.executable, "-m", "scriptos.cli", "dir", "list"], capture_output=True, text=True,

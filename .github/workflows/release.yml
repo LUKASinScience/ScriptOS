@@ -89,6 +89,7 @@ jobs:
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}  # no checkout in this job, so gh can't infer the repo
         run: |
           mapfile -t FILES < <(find dist -type f)
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then

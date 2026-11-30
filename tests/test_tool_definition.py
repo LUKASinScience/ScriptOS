@@ -1,4 +1,5 @@
 import subprocess
+from pathlib import Path
 import sys
 
 import pytest
@@ -34,7 +35,7 @@ def definition(tmp_path):
     d = tmp_path / "dir with spaces"
     d.mkdir()
     path = d / "tool.toml"
-    path.write_text(_DEFINITION.format(exe=sys.executable))
+    path.write_text(_DEFINITION.format(exe=Path(sys.executable).as_posix()))  # TOML strings treat "\" as an escape
     return path
 
 

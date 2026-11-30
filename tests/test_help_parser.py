@@ -8,7 +8,9 @@ from scriptos.discovery.help_parser import parse_help_text
 
 HELP = Path(__file__).parent / "fixtures" / "help"
 _VENV_TRUTH = {"--system-site-packages": "bool", "--symlinks": "bool", "--copies": "bool", "--clear": "bool",
-               "--upgrade": "bool", "--without-pip": "bool", "--prompt": "value", "--upgrade-deps": "bool", "--without-scm-ignore-files": "bool"}  # last one: Python >= 3.13
+               "--upgrade": "bool", "--without-pip": "bool", "--prompt": "value", "--upgrade-deps": "bool"}
+if sys.version_info >= (3, 13):
+    _VENV_TRUTH["--without-scm-ignore-files"] = "bool"
 
 
 def measure(text: str, truth: dict):
