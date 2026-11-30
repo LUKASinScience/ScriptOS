@@ -1,12 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.3.0
 
 - File > Load Example (`hello_stats`, `reliontree_tree`) and File > Presets (save/apply form values per script, stored in `~/.scriptos/presets.json`; no delete/rename yet)
 - Experimental Linux desktop build (`ScriptOS-linux.tar.gz`), untested on a real distribution
 - CI: tests on macOS, Windows and Ubuntu; releases are created as drafts
-
-## 0.3.0
+- Guide: download buttons per operating system and step-by-step install for macOS, Windows and Linux
 
 - Python package renamed from `app` to `scriptos` (`import scriptos`); the `scriptos` command and, with `scriptos[gui]`, `scriptos-gui` come from the same package
 - pip CLI companion: `pipx install scriptos` gives the command line without the desktop app; PySide6 is only needed for the GUI

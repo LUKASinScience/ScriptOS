@@ -9,8 +9,7 @@ repository-code: "https://github.com/LUKASinScience/ScriptOS"
 url: "https://lukasinscience.github.io/ScriptOS/"
 license: MIT
 version: "0.3.0"
-# TODO(release): set date-released to the actual 0.3.0 release date (YYYY-MM-DD) before publishing
-date-released: "TODO"
+date-released: "2026-11-30"
 abstract: "Turn a Python or R command-line script into a validated, reproducible desktop app, with no terminal required."
 keywords:
   - python
