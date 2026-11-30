@@ -56,6 +56,7 @@ Grab the latest build from **[Releases](../../releases/latest)** — no Python, 
 - **macOS:** download `ScriptOS.dmg`, open it, drag ScriptOS into Applications. The app is not signed with an Apple developer certificate yet, so on the first start right-click ScriptOS in Applications, choose **Open**, then **Open** again.
 - **macOS with Homebrew** (Apple Silicon): `brew install --cask LUKASinScience/tap/scriptos`
 - **Windows:** download `ScriptOS-windows.zip`, unzip it, run `ScriptOS.exe`
+- **Linux:** use the command line version below (`pipx`). A desktop build, `ScriptOS-linux.tar.gz`, is attached to releases but is experimental and untested on a real distribution
 - **Command line only (any system with Python 3.11+):** `pipx install scriptos`; add the desktop app with `pipx install "scriptos[gui]"` and start it with `scriptos-gui`
 
 Releases are built automatically by [`.github/workflows/release.yml`](.github/workflows/release.yml)

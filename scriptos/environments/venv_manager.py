@@ -27,7 +27,7 @@ def env_dir(name: str) -> Path:
 
 
 def create_env(name: str) -> tuple[bool, str]:
-    system_python = shutil.which("python3")
+    system_python = shutil.which("python3") or shutil.which("python")  # Windows has no python3
     if not system_python:
         return False, "No system python3 found to create the environment with."
     target = ENVS_DIR / name

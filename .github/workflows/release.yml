@@ -1,10 +1,10 @@
 name: Release
 
-# Builds real, ready-to-run installers for both platforms and attaches them to
+# Builds real, ready-to-run installers for all three platforms and attaches them to
 # a GitHub Release — so end users only ever download ScriptOS.dmg or
-# ScriptOS-windows.zip, never build anything themselves.
+# ScriptOS-windows.zip or ScriptOS-linux.tar.gz, never build anything themselves.
 #
-# PyInstaller doesn't cross-compile, so macOS and Windows each build on their
+# PyInstaller doesn't cross-compile, so macOS, Windows and Linux each build on their
 # own GitHub-hosted runner.
 
 on:
@@ -50,8 +50,34 @@ jobs:
           name: ScriptOS-windows.zip
           path: ScriptOS-windows.zip
 
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Qt system libraries
+        run: sudo apt-get update && sudo apt-get install -y libxcb-cursor0 libxkbcommon-x11-0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-shape0 libegl1 xvfb
+      - name: Build (experimental, PyInstaller)
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install -q PySide6 cryptography psutil pyinstaller -e .
+          .venv/bin/pyinstaller --windowed --name ScriptOS --add-data "scriptos/tooldefs:scriptos/tooldefs" --noconfirm scriptos/main.py
+      - name: Smoke test (starts, must still be running after 8 s)
+        run: |
+          set +e
+          QT_QPA_PLATFORM=offscreen xvfb-run -a timeout 8 dist/ScriptOS/ScriptOS
+          [ $? -eq 124 ]
+      - name: Pack
+        run: tar -czf ScriptOS-linux.tar.gz -C dist ScriptOS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ScriptOS-linux.tar.gz
+          path: ScriptOS-linux.tar.gz
+
   release:
-    needs: [macos, windows]
+    needs: [macos, windows, linux]
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     permissions:

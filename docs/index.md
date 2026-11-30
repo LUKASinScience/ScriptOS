@@ -68,6 +68,12 @@ Grab the latest version from the
     !!! note "First launch: \"Windows protected your PC\""
         Click **More info → Run anyway**. You only need to do this once.
 
+=== "Linux"
+
+    Use the command line version (`pipx install scriptos`, see above). A desktop build,
+    `ScriptOS-linux.tar.gz`, is attached to releases, but it is experimental and has not been
+    tested on a real Linux distribution yet.
+
 === "Build it yourself"
 
     Only needed if you want to compile ScriptOS from the source code.
