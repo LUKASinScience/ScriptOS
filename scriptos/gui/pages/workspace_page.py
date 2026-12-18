@@ -9,6 +9,7 @@ from pathlib import Path
 from PySide6.QtCore import QUrl, Qt
 from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import (
+    QCheckBox,
     QComboBox,
     QFileDialog,
     QHBoxLayout,
@@ -34,6 +35,7 @@ from scriptos.discovery.risk_scan import scan_risks
 from scriptos.discovery.tool_definition import load_tool_definition
 from scriptos.environments import assignments, credentials, venv_manager
 from scriptos.execution.command_builder import build_command, interpreter_bin
+from scriptos.execution.record import input_files
 from scriptos.gui.components.file_field import BoolField, FileField
 from scriptos.gui.flow_layout import FlowLayout
 from scriptos.gui.icons import lucide_icon
@@ -198,6 +200,10 @@ class WorkspacePage(QWidget):
         limits_hint = QLabel("Leave blank to run unrestricted. A safety net for runaway scripts, not a security sandbox.")
         limits_hint.setStyleSheet(f"color: {COLORS['text_dim']}; font-size: 11px;")
         layout.addWidget(limits_hint)
+        self.record_check = QCheckBox("Write a run record (.runrecord.json) with the run: command, input/output file hashes")
+        self.record_check.setToolTip("Off by default. Written into the run folder only; nothing is sent anywhere. "
+                                     "LaBook can import it. Paths are stored relative, secrets are never included.")
+        layout.addWidget(self.record_check)
         layout.addStretch()
 
         self.run_btn = QPushButton(" Run")
@@ -607,7 +613,8 @@ class WorkspacePage(QWidget):
         self.run_btn.hide()
         self.stop_btn.show()
 
-        self.worker = RunWorker(self.tool.name, command, runs_base, extra_env, max_memory_mb, max_cpu_percent)
+        record_inputs = input_files(self.tool, self._values()) if self.record_check.isChecked() else None
+        self.worker = RunWorker(self.tool.name, command, runs_base, extra_env, max_memory_mb, max_cpu_percent, record_inputs)
         self.worker.line_received.connect(self._append_log)
         self.worker.finished_run.connect(self._on_finished)
         self.worker.start()

@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "kind": "labprov-record",
+  "source": "scriptos",
+  "created": "2026-12-18T21:50:42Z",
+  "software": [
+    {
+      "id": "sw:python3@unknown",
+      "name": "python3",
+      "version": null
+    }
+  ],
+  "entities": [
+    {
+      "id": "file:input:tests/fixtures/samples.csv",
+      "path": "tests/fixtures/samples.csv",
+      "size": 64,
+      "sha256": "736eaeb858801e116fbc56dd3f718439d9ac6c39cc2d9f106c754a054b7475f0",
+      "role": "input"
+    },
+    {
+      "id": "file:output:command.json",
+      "path": "command.json",
+      "size": 238,
+      "sha256": "7fbdd998afb3e6fad5370ba90fd2ce23aa2e42ca5017334b0b83e22ecd0469c4",
+      "role": "output"
+    },
+    {
+      "id": "file:output:stderr.log",
+      "path": "stderr.log",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "output"
+    },
+    {
+      "id": "file:output:stdout.log",
+      "path": "stdout.log",
+      "size": 139,
+      "sha256": "768f1121b1ad5e85d01e8e66908d26842071999825ffc0f065406ef45292b618",
+      "role": "output"
+    }
+  ],
+  "activities": [
+    {
+      "id": "run:RUN",
+      "type": "ScriptRun",
+      "type_label": "analyze",
+      "status": "success",
+      "software": "sw:python3@unknown",
+      "params": {
+        "command": [
+          "python3",
+          "tests/fixtures/analyze.py",
+          "--input",
+          "tests/fixtures/samples.csv"
+        ],
+        "exit_code": 0,
+        "duration_seconds": 0.37
+      },
+      "ended": "2026-12-18T21:50:42Z"
+    }
+  ],
+  "links": [
+    {
+      "activity": "run:RUN",
+      "used": [
+        "file:input:tests/fixtures/samples.csv"
+      ],
+      "generated": [
+        "file:output:command.json",
+        "file:output:stderr.log",
+        "file:output:stdout.log"
+      ]
+    }
+  ]
+}

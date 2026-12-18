@@ -74,6 +74,7 @@ def run_tool(
     extra_env: dict[str, str] | None = None,
     max_memory_mb: float | None = None,
     max_cpu_percent: float | None = None,
+    record_inputs: list[str] | None = None,
 ) -> RunResult:
     """on_line(stream, text) is called for each stdout/stderr line as it arrives.
 
@@ -146,4 +147,7 @@ def run_tool(
             indent=2,
         )
     )
+    if record_inputs is not None:  # None = off (default); a list, even empty, writes <run>.runrecord.json
+        from scriptos.execution.record import write_record
+        write_record(run_dir, tool_name, command, exit_code=proc.returncode, duration=duration, inputs=record_inputs)
     return RunResult(exit_code=proc.returncode, duration_seconds=duration, run_dir=run_dir)

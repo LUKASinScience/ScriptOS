@@ -22,8 +22,10 @@ class RunWorker(QThread):
         extra_env: dict[str, str] | None = None,
         max_memory_mb: float | None = None,
         max_cpu_percent: float | None = None,
+        record_inputs: list[str] | None = None,
     ):
         super().__init__()
+        self.record_inputs = record_inputs
         self.tool_name, self.command, self.runs_base = tool_name, command, runs_base
         self.extra_env = extra_env
         self.max_memory_mb = max_memory_mb
@@ -42,6 +44,7 @@ class RunWorker(QThread):
                 extra_env=self.extra_env,
                 max_memory_mb=self.max_memory_mb,
                 max_cpu_percent=self.max_cpu_percent,
+                record_inputs=self.record_inputs,
             )
             self.run_dir = result.run_dir
             self.finished_run.emit(result.exit_code, result.duration_seconds)

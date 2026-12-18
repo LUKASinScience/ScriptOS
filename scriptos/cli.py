@@ -130,6 +130,13 @@ def cmd_tool_run(args):
         if not sys.stdin.isatty() or _ask(f"Run '{tool.executable}' as shown above? [y/N] ") != "y":
             print("Not run (needs confirmation: use --yes for a definition you trust).", file=sys.stderr)
             sys.exit(1)
+    if args.record:
+        from scriptos.execution.executor import run_tool
+        from scriptos.execution.record import input_files
+        result = run_tool(tool.name, command, Path("runs"), on_line=lambda s, t: print(t, file=sys.stderr if s == "stderr" else sys.stdout, flush=True),
+                          record_inputs=input_files(tool, values))
+        print(f"Run record: {next(result.run_dir.glob('*.runrecord.json'))}")
+        sys.exit(result.exit_code)
     sys.exit(subprocess.run(command).returncode)
 
 
@@ -181,6 +188,7 @@ def main():
     p_tool_run.add_argument("definition", help="Shipped name (e.g. relion_postprocess) or path to a .toml file")
     p_tool_run.add_argument("--set", action="append", default=[], metavar="FLAG=VALUE",
                             help="Flag name without dashes, e.g. --set i=half1.mrc --set auto_mask=true (repeatable)")
+    p_tool_run.add_argument("--record", action="store_true", help="Run into ./runs and write a .runrecord.json (command, file hashes) next to the logs")
     p_tool_run.add_argument("--dry-run", action="store_true", help="Only print the command")
     p_tool_run.add_argument("--yes", action="store_true", help="Skip the confirmation for definitions not shipped with ScriptOS")
     p_tool_run.set_defaults(func=cmd_tool_run)
