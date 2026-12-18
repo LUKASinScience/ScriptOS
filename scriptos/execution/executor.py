@@ -92,6 +92,9 @@ def run_tool(
     run_dir = create_run_directory(runs_base, tool_name)
     (run_dir / "command.json").write_text(json.dumps({"command": command}, indent=2))
 
+    if record_inputs is not None:  # None = off (default); a list, even empty, writes <run>.runrecord.json
+        from scriptos.execution.record import snapshot_inputs
+        input_ents = snapshot_inputs(record_inputs)
     start = time.monotonic()
     env = {**os.environ, **extra_env} if extra_env else None
     try:
@@ -107,7 +110,7 @@ def run_tool(
     except OSError as exc:
         # e.g. the interpreter binary (Rscript, python3, ...) isn't installed. Without this,
         # the exception propagates out of the worker thread silently and the UI hangs on
-        # "Running..." forever with no error shown.
+        # "Running..." forever with no error shown. No run record here on purpose: nothing ran.
         duration = time.monotonic() - start
         error_msg = f"Could not start '{command[0]}': {exc}"
         if on_line:
@@ -147,7 +150,7 @@ def run_tool(
             indent=2,
         )
     )
-    if record_inputs is not None:  # None = off (default); a list, even empty, writes <run>.runrecord.json
+    if record_inputs is not None:
         from scriptos.execution.record import write_record
-        write_record(run_dir, tool_name, command, exit_code=proc.returncode, duration=duration, inputs=record_inputs)
+        write_record(run_dir, tool_name, command, exit_code=proc.returncode, duration=duration, ents=input_ents)
     return RunResult(exit_code=proc.returncode, duration_seconds=duration, run_dir=run_dir)

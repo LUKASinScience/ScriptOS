@@ -135,7 +135,8 @@ def cmd_tool_run(args):
         from scriptos.execution.record import input_files
         result = run_tool(tool.name, command, Path("runs"), on_line=lambda s, t: print(t, file=sys.stderr if s == "stderr" else sys.stdout, flush=True),
                           record_inputs=input_files(tool, values))
-        print(f"Run record: {next(result.run_dir.glob('*.runrecord.json'))}")
+        rec = next(result.run_dir.glob("*.runrecord.json"), None)  # none if the program could not start
+        print(f"Run record: {rec}" if rec else "No run record: the program did not start.")
         sys.exit(result.exit_code)
     sys.exit(subprocess.run(command).returncode)
 
