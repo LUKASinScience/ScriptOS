@@ -9,6 +9,8 @@ extra_javascript = ["assets/os-detect.js"]
 
 nav = [
   { "Guide" = "index.md" },
+  { "Security notes" = "security.md" },
+  { "R and Linux" = "r-and-linux.md" },
 ]
 
 [project.theme]
