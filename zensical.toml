@@ -9,6 +9,7 @@ extra_javascript = ["assets/os-detect.js"]
 
 nav = [
   { "Guide" = "index.md" },
+  { "Working with LaBook" = "with-labook.md" },
 ]
 
 [project.theme]
