@@ -39,6 +39,11 @@ def _load_store() -> dict[str, dict[str, str]]:
 
 def _save_store(store: dict[str, dict[str, str]]):
     _DIR.mkdir(parents=True, exist_ok=True)
+    if _STORE_PATH.exists():
+        try:
+            json.loads(_STORE_PATH.read_text())
+        except ValueError:  # damaged file reads as empty: keep it instead of overwriting
+            _STORE_PATH.rename(_STORE_PATH.with_name(f"{_STORE_PATH.name}.corrupt-{os.urandom(4).hex()}"))
     _STORE_PATH.write_text(json.dumps(store, indent=2))
     os.chmod(_STORE_PATH, stat.S_IRUSR | stat.S_IWUSR)
 

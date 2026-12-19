@@ -166,3 +166,14 @@ def test_lost_or_wrong_wallet_key_is_an_error(monkeypatch, tmp_path, key):
     with pytest.raises(credentials.WalletError, match="TOKEN"):
         credentials.resolve_env("s")
     assert (tmp_path / "store.json").read_text() == store and (tmp_path / "secret.key").exists() == bool(key)
+
+
+def test_damaged_wallet_file_is_kept_not_overwritten(tmp_path, monkeypatch):
+    from scriptos.environments import credentials as c
+    monkeypatch.setattr(c, "_DIR", tmp_path)
+    monkeypatch.setattr(c, "_KEY_PATH", tmp_path / "secret.key")
+    monkeypatch.setattr(c, "_STORE_PATH", tmp_path / "credentials.enc.json")
+    (tmp_path / "credentials.enc.json").write_text("{broken")
+    c.set_secret("s", "K", "v")
+    assert [p.read_text() for p in tmp_path.glob("*.corrupt-*")] == ["{broken"]
+    assert c.resolve_env("s") == {"K": "v"}
