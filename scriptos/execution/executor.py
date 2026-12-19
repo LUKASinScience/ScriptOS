@@ -10,6 +10,7 @@ from typing import Callable
 
 import psutil
 
+from scriptos.execution.record import redact
 from scriptos.execution.run_directory import create_run_directory
 
 
@@ -83,14 +84,15 @@ def run_tool(
     buffer fills up and the child blocks trying to write to it.
 
     extra_env (e.g. injected credentials) is merged into the subprocess environment
-    only — never written into command.json or shown in the command preview.
+    only. Should one of those values also be an argument, it is written as *** to command.json and the run record.
 
     max_memory_mb/max_cpu_percent are opt-in (None = unlimited, the default) —
     this is a safety net against a run going haywire, not a security sandbox;
     a script can still do anything its user account can until a limit is hit.
     """
     run_dir = create_run_directory(runs_base, tool_name)
-    (run_dir / "command.json").write_text(json.dumps({"command": command}, indent=2))
+    shown = redact(command, (extra_env or {}).values())
+    (run_dir / "command.json").write_text(json.dumps({"command": shown}, indent=2))
 
     if record_inputs is not None:  # None = off (default); a list, even empty, writes <run>.runrecord.json
         from scriptos.execution.record import snapshot_inputs
@@ -117,7 +119,7 @@ def run_tool(
             on_line("stderr", error_msg)
         (run_dir / "stderr.log").write_text(error_msg)
         (run_dir / "command.json").write_text(
-            json.dumps({"command": command, "exit_code": -1, "duration_seconds": round(duration, 2), "error": error_msg}, indent=2)
+            json.dumps({"command": shown, "exit_code": -1, "duration_seconds": round(duration, 2), "error": error_msg}, indent=2)
         )
         return RunResult(exit_code=-1, duration_seconds=duration, run_dir=run_dir)
 
@@ -146,11 +148,11 @@ def run_tool(
     (run_dir / "stderr.log").write_text("".join(stderr_lines))
     (run_dir / "command.json").write_text(
         json.dumps(
-            {"command": command, "exit_code": proc.returncode, "duration_seconds": round(duration, 2)},
+            {"command": shown, "exit_code": proc.returncode, "duration_seconds": round(duration, 2)},
             indent=2,
         )
     )
     if record_inputs is not None:
         from scriptos.execution.record import write_record
-        write_record(run_dir, tool_name, command, exit_code=proc.returncode, duration=duration, ents=input_ents)
+        write_record(run_dir, tool_name, shown, exit_code=proc.returncode, duration=duration, ents=input_ents)
     return RunResult(exit_code=proc.returncode, duration_seconds=duration, run_dir=run_dir)

@@ -5,6 +5,7 @@ import html
 from pathlib import Path
 
 from PySide6.QtWidgets import (
+    QCheckBox,
     QFileDialog,
     QHBoxLayout,
     QInputDialog,
@@ -92,6 +93,10 @@ class WorkflowsPage(QWidget):
         step_btn_row.addWidget(remove_step_btn)
         steps_col.addLayout(step_btn_row)
 
+        self.record_check = QCheckBox("Write a run record (.runrecord.json) for each step")
+        self.record_check.setToolTip("Off by default. Written into each step's run folder only; nothing is sent anywhere.")
+        steps_col.addWidget(self.record_check)
+
         self.run_workflow_btn = QPushButton(" Run workflow")
         self.run_workflow_btn.setObjectName("primary")
         self.run_workflow_btn.setIcon(lucide_icon("play", color=COLORS["primary_text"]))
@@ -166,7 +171,7 @@ class WorkflowsPage(QWidget):
         self.workflow_log.clear()
         self.run_workflow_btn.setEnabled(False)
         self.run_workflow_btn.setText(" Running…")
-        self._workflow_runner = WorkflowRunner(list(self._workflow_steps))
+        self._workflow_runner = WorkflowRunner(list(self._workflow_steps), self.record_check.isChecked())
         self._workflow_runner.line_received.connect(self._append_workflow_log)
         self._workflow_runner.finished_workflow.connect(self._on_workflow_finished)
         self._workflow_runner.start()

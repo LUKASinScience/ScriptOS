@@ -9,6 +9,7 @@ from scriptos.discovery.python_parser import parse_python_script
 from scriptos.discovery.r_parser import parse_r_script
 from scriptos.execution.command_builder import build_command
 from scriptos.execution.executor import run_tool
+from scriptos.execution.record import input_files
 
 _INPUT_TYPES = (ParameterType.FILE_IN, ParameterType.DIRECTORY)
 
@@ -25,7 +26,8 @@ def _find_output_value(tool, values: dict) -> str | None:
     return None
 
 
-def run_workflow(steps: list[str], on_line: Callable[[str, str], None] | None = None) -> bool:
+def run_workflow(steps: list[str], on_line: Callable[[str, str], None] | None = None,
+                 record: bool = False) -> bool:
     """Runs each step in order; returns True only if every step exits 0.
     Stops at the first failure rather than continuing with stale data."""
     previous_output = None
@@ -44,7 +46,8 @@ def run_workflow(steps: list[str], on_line: Callable[[str, str], None] | None = 
 
         command = build_command(tool, values)
         runs_base = Path(script_path).parent / "runs"
-        result = run_tool(tool.name, command, runs_base, on_line=on_line)
+        result = run_tool(tool.name, command, runs_base, on_line=on_line,
+                          record_inputs=input_files(tool, values) if record else None)
 
         if result.exit_code != 0:
             if on_line:

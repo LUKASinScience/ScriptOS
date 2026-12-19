@@ -78,13 +78,13 @@ class WorkflowRunner(QThread):
     line_received = Signal(str, str)
     finished_workflow = Signal(bool)
 
-    def __init__(self, steps: list[str]):
+    def __init__(self, steps: list[str], record: bool = False):
         super().__init__()
-        self.steps = steps
+        self.steps, self.record = steps, record
 
     def run(self):
         try:
-            ok = run_workflow(self.steps, on_line=lambda s, t: self.line_received.emit(s, t))
+            ok = run_workflow(self.steps, on_line=lambda s, t: self.line_received.emit(s, t), record=self.record)
         except Exception as exc:
             self.line_received.emit("stderr", f"ScriptOS internal error: {exc}")
             ok = False

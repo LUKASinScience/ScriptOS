@@ -10,13 +10,13 @@ What ScriptOS protects, and what it does not. Everything below is taken from the
 | Key | One random Fernet key, generated on first use, stored in `~/.scriptos/secret.key` (file mode 0600) |
 | Data | `~/.scriptos/credentials.enc.json` (mode 0600): JSON of set name, key name, encrypted value. **Set and key names are plaintext; only values are encrypted.** |
 | OS keychain | Not used. No macOS Keychain, Windows Credential Locker or Secret Service |
-| Use in a run | Values are decrypted and passed to the script as environment variables, never as command-line arguments, so they do not show in the command preview |
+| Use in a run | Values are decrypted and passed to the script as environment variables, never added to the command line by ScriptOS. If the same value is typed as an argument, `command.json` and the run record show `***` (values under 4 characters only as a whole argument or after `=`); the command preview and the logs are not redacted |
 
 Honest limits:
 
 - The key file lies in the same folder as the encrypted data and is not protected by a password. Anyone who can read your home folder (or a backup of it, or a copy of the folder) can decrypt the wallet. The encryption protects against casual looking and accidental sharing of the JSON file, not against an attacker with your account.
 - The script you run receives the plain values and can print or send them anywhere.
-- **If `secret.key` is lost or replaced** (deleted, new key generated), the old values cannot be decrypted. `get_secret` then returns nothing and a run silently gets an empty string for that variable (`resolve_env`). There is no recovery and no warning in the code; re-enter the values.
+- **If `secret.key` is lost or replaced** (deleted, new key generated), the old values cannot be decrypted. A run with that credential set is then refused with a warning naming the keys; nothing is changed or deleted, and restoring the original key file makes them readable again. Without it there is no recovery: enter the values again (saving a value creates a new key if none exists).
 - The 0600 permissions come from `os.chmod`. On Windows this only changes the read-only flag and does not give real access control; the code does not set a Windows ACL. Treat the Windows wallet as protected only by your user profile.
 - The key file is created first and `chmod`ed right after; the encrypted store is `chmod`ed after writing. This leaves a tiny window on shared machines.
 - `directories.json` (saved directories, `dir_wallet.py`) is plain JSON and holds no secrets.

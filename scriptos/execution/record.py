@@ -10,6 +10,21 @@ SCHEMA_VERSION = 1
 MAX_HASH_BYTES = 1 << 30  # shortcut: files over 1 GB get sha256 null, make it an option if people ask
 
 
+def redact(command: list[str], secrets) -> list[str]:
+    """Blank out wallet values. Short values only as a whole argument or after "=", else they would mangle the command."""
+    out = []
+    for arg in command:
+        for s in sorted(filter(None, secrets), key=len, reverse=True):
+            if arg == s:
+                arg = "***"
+            elif len(s) >= 4:
+                arg = arg.replace(s, "***")
+            elif arg.endswith("=" + s):
+                arg = arg[:-len(s)] + "***"
+        out.append(arg)
+    return out
+
+
 def _label(arg: str, cwd: Path) -> str:
     if arg.startswith("-") and "=" in arg:  # --out=/abs/path: label only the value
         k, v = arg.split("=", 1)

@@ -606,7 +606,11 @@ class WorkspacePage(QWidget):
                 return
             self._confirmed_executables.add(self.tool.executable)
         runs_base = self._current_runs_base()
-        extra_env = credentials.resolve_env(self._selected_credential_set) if self._selected_credential_set else None
+        try:
+            extra_env = credentials.resolve_env(self._selected_credential_set) if self._selected_credential_set else None
+        except credentials.WalletError as exc:
+            QMessageBox.warning(self, "Secrets wallet", f"Not run. {exc}")
+            return
         max_memory_mb = self._parsed_limit(self.memory_limit_edit)
         max_cpu_percent = self._parsed_limit(self.cpu_limit_edit)
         self.log_view.clear()

@@ -57,13 +57,17 @@ def set_secret(set_name: str, key: str, value: str):
     _save_store(store)
 
 
+class WalletError(Exception):
+    """A stored value cannot be decrypted. The message names keys, never values."""
+
+
 def get_secret(set_name: str, key: str) -> str | None:
     encrypted = _load_store().get(set_name, {}).get(key)
     if encrypted is None:
         return None
-    try:
-        return _fernet().decrypt(encrypted.encode()).decode()
-    except InvalidToken:
+    try:  # reads the key directly: decrypting must never create a new one
+        return Fernet(_KEY_PATH.read_bytes()).decrypt(encrypted.encode()).decode()
+    except (OSError, ValueError, InvalidToken):  # key missing, malformed or wrong
         return None
 
 
@@ -85,4 +89,10 @@ def delete_set(set_name: str):
 
 def resolve_env(set_name: str) -> dict[str, str]:
     """key -> secret value, ready to merge into a subprocess environment."""
-    return {key: get_secret(set_name, key) or "" for key in get_keys(set_name)}
+    env = {key: get_secret(set_name, key) for key in get_keys(set_name)}
+    failed = [k for k, v in env.items() if v is None]
+    if failed:
+        raise WalletError(
+            f"Cannot decrypt {', '.join(failed)} in set '{set_name}': {_KEY_PATH} is missing or is not the key "
+            "they were saved with. Nothing was changed. Restore the key file, or enter the values again.")
+    return env

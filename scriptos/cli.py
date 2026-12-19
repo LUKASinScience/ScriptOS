@@ -11,6 +11,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+from scriptos.core.tool import ParameterType
 from scriptos.discovery.help_parser import parse_help_text
 from scriptos.discovery.python_parser import parse_python_script
 from scriptos.discovery.r_parser import parse_r_script
@@ -87,7 +88,31 @@ def cmd_run(args):
     tool = (parse_r_script if is_r else parse_python_script)(str(script_path))
     interpreter = interpreter_bin(tool, args.env)
     command = [interpreter, str(script_path), *args.script_args]
+    if args.record:
+        _run_recorded(tool.name, command, _arg_files(tool, args.script_args))
     sys.exit(subprocess.run(command).returncode)
+
+
+def _arg_files(tool, argv: list[str]) -> list[str]:
+    """Existing files named on the command line, except values of flags detected as outputs."""
+    outputs = {p.flag for p in tool.parameters if p.param_type == ParameterType.FILE_OUT}
+    found, prev = [], ""
+    for arg in argv:
+        flag, eq, value = arg.partition("=") if arg.startswith("-") else (prev, "", arg)
+        if flag not in outputs and Path(value).is_file():
+            found.append(value)
+        prev = "" if eq else arg
+    return found
+
+
+def _run_recorded(name: str, command: list[str], inputs: list[str]):
+    """Run into ./runs with logs and a run record, then exit with the program's exit code."""
+    from scriptos.execution.executor import run_tool
+    result = run_tool(name, command, Path("runs"), record_inputs=inputs,
+                      on_line=lambda s, t: print(t, file=sys.stderr if s == "stderr" else sys.stdout, flush=True))
+    rec = next(result.run_dir.glob("*.runrecord.json"), None)  # none if the program could not start
+    print(f"Run record: {rec}" if rec else "No run record: the program did not start.")
+    sys.exit(result.exit_code)
 
 
 def cmd_tool_list(args):
@@ -131,13 +156,8 @@ def cmd_tool_run(args):
             print("Not run (needs confirmation: use --yes for a definition you trust).", file=sys.stderr)
             sys.exit(1)
     if args.record:
-        from scriptos.execution.executor import run_tool
         from scriptos.execution.record import input_files
-        result = run_tool(tool.name, command, Path("runs"), on_line=lambda s, t: print(t, file=sys.stderr if s == "stderr" else sys.stdout, flush=True),
-                          record_inputs=input_files(tool, values))
-        rec = next(result.run_dir.glob("*.runrecord.json"), None)  # none if the program could not start
-        print(f"Run record: {rec}" if rec else "No run record: the program did not start.")
-        sys.exit(result.exit_code)
+        _run_recorded(tool.name, command, input_files(tool, values))
     sys.exit(subprocess.run(command).returncode)
 
 
@@ -179,6 +199,8 @@ def main():
     p_run = sub.add_parser("run", help="Run a script directly, optionally inside a saved environment.")
     p_run.add_argument("script")
     p_run.add_argument("--env", default=None, help="Environment name (default: system interpreter)")
+    p_run.add_argument("--record", action="store_true",
+                       help="Before the script name: run into ./runs and write a .runrecord.json (no keyboard input for the script)")
     p_run.add_argument("script_args", nargs=argparse.REMAINDER)
     p_run.set_defaults(func=cmd_run)
 

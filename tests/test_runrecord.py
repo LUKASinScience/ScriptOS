@@ -1,6 +1,11 @@
 import json
 from pathlib import Path
 
+import pytest
+from cryptography.fernet import Fernet
+
+from scriptos.environments import credentials
+from scriptos.workflows.runner import run_workflow
 from scriptos.execution.executor import run_tool
 from scriptos.execution.record import validate
 
@@ -118,3 +123,46 @@ def test_validate_gives_errors_not_crashes_on_wrong_types():
     base = {"schema_version": 1, "software": [], "entities": [], "activities": [], "links": []}
     for bad in ({"entities": [1]}, {"software": [{"id": ["x"]}]}, {"links": [{}]}, {"links": [{"activity": "a", "used": "s"}]}):
         assert validate({**base, **bad})
+
+
+def test_cli_run_record(tmp_path):
+    import os, subprocess, sys
+    (tmp_path / "s.py").write_text("import argparse\np=argparse.ArgumentParser()\np.add_argument('--input')\np.add_argument('--output-file')\np.parse_args()\n")
+    (tmp_path / "in.txt").write_text("a")
+    (tmp_path / "old.txt").write_text("b")
+    r = subprocess.run([sys.executable, "-m", "scriptos.cli", "run", "--record", "s.py", "--input=in.txt", "--output-file", "old.txt"],
+                       capture_output=True, text=True, cwd=tmp_path, env={**os.environ, "PYTHONPATH": str(Path.cwd())})
+    assert r.returncode == 0, r.stderr
+    rec = json.loads(next((tmp_path / "runs").glob("*/*.runrecord.json")).read_text())
+    assert validate(rec) == [] and [e["path"] for e in rec["entities"] if e["role"] == "input"] == ["in.txt"]
+
+
+@pytest.mark.parametrize("record", [False, True])
+def test_workflow_record_is_opt_in(tmp_path, record):
+    (tmp_path / "s.py").write_text("print(1)\n")
+    assert run_workflow([str(tmp_path / "s.py")], record=record)
+    assert len(list((tmp_path / "runs").glob("*/*.runrecord.json"))) == record
+
+
+def test_wallet_values_are_redacted(tmp_path):
+    cmd = ["echo", "s3cret-value", "--token=s3cret-value", "/x/s3cret-value", "--pin=12", "v12"]
+    r = run_tool("t", cmd, tmp_path, record_inputs=[], extra_env={"A": "s3cret-value", "B": "12", "C": ""})
+    text = next(r.run_dir.glob("*.runrecord.json")).read_text() + (r.run_dir / "command.json").read_text()
+    assert "s3cret" not in text and "--pin=12" not in text and "--pin=***" in text and "v12" in text
+    assert "s3cret-value" in (r.run_dir / "stdout.log").read_text()  # the program still got the real value
+
+
+@pytest.mark.parametrize("key", [None, b"garbage", Fernet.generate_key()])
+def test_lost_or_wrong_wallet_key_is_an_error(monkeypatch, tmp_path, key):
+    monkeypatch.setattr(credentials, "_DIR", tmp_path)
+    monkeypatch.setattr(credentials, "_KEY_PATH", tmp_path / "secret.key")
+    monkeypatch.setattr(credentials, "_STORE_PATH", tmp_path / "store.json")
+    credentials.set_secret("s", "TOKEN", "hunter2")
+    assert credentials.resolve_env("s") == {"TOKEN": "hunter2"}
+    store = (tmp_path / "store.json").read_text()
+    (tmp_path / "secret.key").unlink()
+    if key:
+        (tmp_path / "secret.key").write_bytes(key)
+    with pytest.raises(credentials.WalletError, match="TOKEN"):
+        credentials.resolve_env("s")
+    assert (tmp_path / "store.json").read_text() == store and (tmp_path / "secret.key").exists() == bool(key)
