@@ -80,6 +80,12 @@ python3 -m venv .venv
 - Never touches your OS keychain — the secrets wallet is entirely local to `~/.scriptos`
 - Not a security sandbox — the risk scan and resource limits are heads-ups and safety nets, not isolation
 
+## More
+
+- [Security notes](docs/security.md): secrets wallet encryption, risk scan limits
+- [R scripts and Linux status](docs/r-and-linux.md)
+- [SECURITY.md](SECURITY.md), [CONTRIBUTING.md](CONTRIBUTING.md)
+
 ## License
 
 [MIT](LICENSE)
