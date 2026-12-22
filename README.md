@@ -1,30 +1,63 @@
+<div align="center">
+
+<img src="docs/assets/logo.png" alt="ScriptOS logo" width="96">
+
 # ScriptOS
 
 Turn a Python or R command-line script into a validated, reproducible desktop app — **no terminal required.**
 
-![ScriptOS running on macOS](docs/assets/macbook-mockup.png)
+[![Latest release](https://img.shields.io/github/v/release/LUKASinScience/ScriptOS)](https://github.com/LUKASinScience/ScriptOS/releases/latest)
+[![Tests](https://github.com/LUKASinScience/ScriptOS/actions/workflows/tests.yml/badge.svg)](https://github.com/LUKASinScience/ScriptOS/actions/workflows/tests.yml)
+![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
-**[📖 Full guide](https://lukasinscience.github.io/ScriptOS/)** — a complete walkthrough using the example scripts in `tests/fixtures/`.
+[![Open the guide](https://img.shields.io/badge/%F0%9F%93%96_Open_the_guide-2563eb?style=for-the-badge)](https://lukasinscience.github.io/ScriptOS/)
+
+[![Download for macOS](https://img.shields.io/badge/Download-macOS-111111?style=for-the-badge&logo=apple)](https://github.com/LUKASinScience/ScriptOS/releases/latest)
+[![Download for Windows](https://img.shields.io/badge/Download-Windows-0078D4?style=for-the-badge)](https://github.com/LUKASinScience/ScriptOS/releases/latest)
+[![Download for Linux](https://img.shields.io/badge/Download-Linux_%28experimental%29-555555?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/LUKASinScience/ScriptOS/releases/latest)
+
+<sub>macOS: Apple Silicon, macOS 15 or newer. The app is not signed with an Apple developer certificate yet: see [Installing](#installing) for the first start.</sub>
+
+</div>
+
+![ScriptOS running on macOS](docs/assets/macbook-mockup.png)
 
 ## What it does
 
 Drag a `.py` or `.R` script onto ScriptOS and it:
 
-- Auto-generates a form from the script's `argparse`/`optparse` flags
-- Detects dependencies and checks them against the interpreter/environment you pick
-- Flags scripts that would hang (waiting on `input()`) or run risky code (`eval`, `os.system`, ...) before you click Run
-- Shows the exact command it's about to run, live, as you fill in the form
-- Streams live output, keeps a run history, and writes a reproducibility report (command, parameters, environment, duration) for every run
-- Lets you cap memory/CPU so a runaway script gets killed automatically instead of eating your machine
+- **Builds the form** from the script's `argparse`/`optparse` flags and shows the exact command, live
+- **Checks before you run:** dependencies, scripts that would hang on `input()`, and risky code (`eval`, `os.system`, ...)
+- **Keeps a record:** live output, run history and a reproducibility report (command, parameters, environment, duration) for every run
+- **Limits resources:** cap memory/CPU so a runaway script gets killed automatically
+- **Scales past one script:** isolated environments, an encrypted Secrets Wallet, linear Workflows, a CLI and a Power Terminal
 
-Plus, for people who manage more than one script:
+<table>
+<tr>
+<td width="50%"><img src="docs/assets/shots/workflows.png" alt="Workflows page"></td>
+<td width="50%"><img src="docs/assets/shots/secrets-wallet.png" alt="Secrets Wallet tab"></td>
+</tr>
+</table>
 
-- **Environments** — isolated per-script Python installs (`~/.scriptos/envs/`), created and installed into with one click
-- **Secrets Wallet** — encrypted local storage for API keys/passwords a script needs, injected as environment variables at run time, never shown in the command preview
-- **Workflows** — chain scripts sequentially, each step's output auto-wired into the next step's input
-- **CLI + Power Terminal** — a `scriptos` command line companion, plus a directory + environment picker that opens a terminal already `cd`'d and `source activate`'d
+## Quick start
 
-## Tool definitions (programs without argparse)
+1. Download ScriptOS for your system (buttons above, details under [Installing](#installing)).
+2. Drag a `.py` or `.R` script onto the window.
+3. Fill in the form, check the command preview, click **Run**.
+
+<details>
+<summary><b>All features in detail</b></summary>
+
+- Environments: isolated per-script Python installs (`~/.scriptos/envs/`), created and installed into with one click
+- Secrets Wallet: encrypted local storage for API keys/passwords a script needs, injected as environment variables at run time, never shown in the command preview
+- Workflows: chain scripts sequentially, each step's output auto-wired into the next step's input
+- CLI + Power Terminal: a `scriptos` command line companion, plus a directory + environment picker that opens a terminal already `cd`'d and `source activate`'d
+
+</details>
+
+<details>
+<summary><b>Tool definitions (programs without argparse)</b></summary>
 
 Many command-line programs (`samtools`, `gmx`, the RELION tools, ...) are not Python scripts, so ScriptOS cannot read their flags from code. A **tool definition** is a small text file in TOML format that lists the flags by hand. ScriptOS then gives you the same form, live command preview and validation as for a script.
 
@@ -48,6 +81,8 @@ type = "float"
 - **Where definitions live:** seven RELION definitions ship inside the package (`File > Tool Definitions`, or `scriptos tool list`). Your own files can be anywhere; ScriptOS never writes next to them, run logs go to `~/ScriptOS_runs`.
 - **Safety:** a definition can name any program, so one that does not ship with ScriptOS needs your confirmation before it runs (dialog in the app, `--yes` on the command line). Programs are started as an argument list, never through a shell.
 - **No definition yet?** `scriptos tool from-help <program> --yes` drafts one from the `--help` text. It is a heuristic starting point; check the result.
+
+</details>
 
 ## Installing
 
