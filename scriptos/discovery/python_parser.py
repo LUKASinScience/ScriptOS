@@ -54,7 +54,8 @@ def _parse_call(call: ast.Call) -> Parameter | None:
         label=name.replace("_", " ").title(),
         description=help_text or "",
         required=bool(_literal(kwargs["required"].value)) if "required" in kwargs else False,
-        default=_literal(kwargs["default"].value) if "default" in kwargs else None,
+        # store_false: the box means "add the flag", so it starts unchecked whatever the value's default is
+        default=_literal(kwargs["default"].value) if "default" in kwargs and action != "store_false" else None,
         choices=_literal(kwargs["choices"].value) or [] if "choices" in kwargs else [],
     )
 
@@ -73,7 +74,7 @@ def _detect_dependencies(tree: ast.AST) -> list[Dependency]:
 def parse_python_script(script_path: str) -> Tool:
     """Parse a Python CLI script's argparse calls into a Tool definition."""
     path = Path(script_path)
-    source = path.read_text()
+    source = path.read_text(encoding="utf-8")
     tree = ast.parse(source)
 
     parameters: list[Parameter] = []

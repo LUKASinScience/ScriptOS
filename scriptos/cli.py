@@ -221,7 +221,11 @@ def main():
     p_tool_help.set_defaults(func=cmd_tool_from_help)
 
     args = parser.parse_args()
-    args.func(args)
+    try:
+        args.func(args)
+    except OSError as exc:  # program or environment not installed, unreadable file, ...
+        print(f"scriptos: {exc}", file=sys.stderr)
+        sys.exit(1)
 
 
 if __name__ == "__main__":

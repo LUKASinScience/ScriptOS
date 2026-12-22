@@ -63,7 +63,7 @@ jobs:
         run: |
           python3 -m venv .venv
           .venv/bin/pip install -q PySide6 cryptography psutil pyinstaller -e .
-          .venv/bin/pyinstaller --windowed --name ScriptOS --add-data "scriptos/tooldefs:scriptos/tooldefs" --noconfirm scriptos/main.py
+          .venv/bin/pyinstaller --windowed --name ScriptOS --add-data "scriptos/tooldefs:scriptos/tooldefs" --add-data "scriptos/examples:scriptos/examples" --noconfirm scriptos/main.py
       - name: Smoke test (starts, must still be running after 8 s)
         run: |
           set +e

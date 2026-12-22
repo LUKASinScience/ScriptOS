@@ -128,7 +128,7 @@ class WorkflowsPage(QWidget):
         self._workflow_steps = workflow_storage.get_steps(current.text())
         for step in self._workflow_steps:
             self.workflow_steps_list.addItem(Path(step).name)
-        self.run_workflow_btn.setEnabled(len(self._workflow_steps) >= 1)
+        self.run_workflow_btn.setEnabled(len(self._workflow_steps) >= 1 and not self._is_running())
 
     def _new_workflow(self):
         name, ok = QInputDialog.getText(self, "New workflow", "Name (e.g. 'Preprocess then analyze'):")
@@ -165,8 +165,13 @@ class WorkflowsPage(QWidget):
         workflow_storage.save_workflow(item.text(), self._workflow_steps)
         self._render_workflow_detail(item)
 
+    def _is_running(self) -> bool:
+        runner = getattr(self, "_workflow_runner", None)
+        return runner is not None and runner.isRunning()
+
     def _run_workflow(self):
-        if not self._workflow_steps:
+        # replacing a running QThread object would crash the app
+        if not self._workflow_steps or self._is_running():
             return
         self.workflow_log.clear()
         self.run_workflow_btn.setEnabled(False)

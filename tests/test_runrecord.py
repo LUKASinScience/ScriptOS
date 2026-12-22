@@ -1,4 +1,5 @@
 import json
+import sys
 from pathlib import Path
 
 import pytest
@@ -10,16 +11,18 @@ from scriptos.execution.executor import run_tool
 from scriptos.execution.record import validate
 
 FIX = Path("tests/fixtures").resolve()
+NOOP = [sys.executable, "-c", "pass"]  # no true/echo/sh/wc: CI also runs on Windows
+ECHO = [sys.executable, "-c", "import sys; print(*sys.argv[1:])"]
 
 
 def test_record_is_off_by_default(tmp_path):
-    r = run_tool("analyze", ["python3", str(FIX / "analyze.py"), "--input", str(FIX / "samples.csv")], tmp_path)
+    r = run_tool("analyze", [sys.executable, str(FIX / "analyze.py"), "--input", str(FIX / "samples.csv")], tmp_path)
     assert not list(r.run_dir.glob("*.runrecord.json"))
 
 
 def test_record_valid_and_has_no_absolute_paths(tmp_path):
     csv = FIX / "samples.csv"
-    r = run_tool("analyze", ["python3", str(FIX / "analyze.py"), "--input", str(csv)], tmp_path,
+    r = run_tool("analyze", [sys.executable, str(FIX / "analyze.py"), "--input", str(csv)], tmp_path,
                  record_inputs=[str(csv)], extra_env={"SECRET_TOKEN": "hunter2"})
     text = next(r.run_dir.glob("*.runrecord.json")).read_text()
     rec = json.loads(text)
@@ -36,10 +39,10 @@ def test_validate_rejects_broken_record():
 def test_cli_tool_run_record(tmp_path):
     import subprocess, sys
     data = tmp_path / "in.txt"
-    data.write_text("hello")
+    data.write_text("pass")  # runs as: python -B in.txt
     d = tmp_path / "echo.toml"
-    d.write_text('[tool]\nname = "wc_tool"\nexecutable = "wc"\n\n[[flags]]\nflag = "-c"\ntype = "file_in"\nlabel = "File"\nrequired = true\n')
-    r = subprocess.run([sys.executable, "-m", "scriptos.cli", "tool", "run", str(d), "--set", f"c={data}", "--record", "--yes"],
+    d.write_text(f'[tool]\nname = "wc_tool"\nexecutable = {json.dumps(sys.executable)}\n\n[[flags]]\nflag = "-B"\ntype = "file_in"\nlabel = "File"\nrequired = true\n')
+    r = subprocess.run([sys.executable, "-m", "scriptos.cli", "tool", "run", str(d), "--set", f"B={data}", "--record", "--yes"],
                        capture_output=True, text=True, cwd=tmp_path, env={**__import__("os").environ, "PYTHONPATH": str(Path.cwd())})
     assert r.returncode == 0, r.stderr
     rec = json.loads(next((tmp_path / "runs").glob("*/*.runrecord.json")).read_text())
@@ -56,26 +59,28 @@ def test_duplicate_and_same_name_inputs_stay_valid(tmp_path):
     (tmp_path / "d").mkdir()
     a, b = tmp_path / "a.txt", tmp_path / "d" / "a.txt"
     a.write_text("1"); b.write_text("2")
-    assert validate(_rec(tmp_path, ["true"], [str(a), str(a), str(b)])) == []
+    assert validate(_rec(tmp_path, NOOP, [str(a), str(a), str(b)])) == []
 
 
 def test_input_hashed_before_run_and_unreadable_ok(tmp_path):
     import hashlib
     f = tmp_path / "m.txt"
     f.write_text("before")
-    rec = _rec(tmp_path, ["sh", "-c", f"echo after > {f}"], [str(f)])
+    rec = _rec(tmp_path, [sys.executable, "-c", "import pathlib, sys; pathlib.Path(sys.argv[1]).write_text('after')", str(f)], [str(f)])
     assert rec["entities"][0]["sha256"] == hashlib.sha256(b"before").hexdigest()
+    if sys.platform == "win32":
+        return  # chmod(0) does not make a file unreadable there
     g = tmp_path / "g.txt"
     g.write_text("x"); g.chmod(0)
     try:
-        assert _rec(tmp_path, ["true"], [str(g)])["entities"][0]["sha256"] is None
+        assert _rec(tmp_path, NOOP, [str(g)])["entities"][0]["sha256"] is None
     finally:
         g.chmod(0o600)
 
 
 def test_flag_equals_abs_path_is_labelled(tmp_path):
-    rec = _rec(tmp_path, ["echo", "--out=/Users/x/secret/f.txt"], [])
-    assert rec["activities"][0]["params"]["command"] == ["echo", "--out=f.txt"]
+    rec = _rec(tmp_path, [*NOOP, f"--out={tmp_path / 'secret' / 'f.txt'}"], [])
+    assert rec["activities"][0]["params"]["command"][-1] == "--out=f.txt"
 
 
 def test_no_record_when_program_cannot_start(tmp_path):
@@ -145,7 +150,7 @@ def test_workflow_record_is_opt_in(tmp_path, record):
 
 
 def test_wallet_values_are_redacted(tmp_path):
-    cmd = ["echo", "s3cret-value", "--token=s3cret-value", "/x/s3cret-value", "--pin=12", "v12"]
+    cmd = [*ECHO, "s3cret-value", "--token=s3cret-value", "/x/s3cret-value", "--pin=12", "v12"]
     r = run_tool("t", cmd, tmp_path, record_inputs=[], extra_env={"A": "s3cret-value", "B": "12", "C": ""})
     text = next(r.run_dir.glob("*.runrecord.json")).read_text() + (r.run_dir / "command.json").read_text()
     assert "s3cret" not in text and "--pin=12" not in text and "--pin=***" in text and "v12" in text

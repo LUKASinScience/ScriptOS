@@ -36,6 +36,7 @@ from scriptos.discovery.tool_definition import load_tool_definition
 from scriptos.environments import assignments, credentials, venv_manager
 from scriptos.execution.command_builder import build_command, interpreter_bin
 from scriptos.execution.record import input_files
+from scriptos.storage.examples import EXAMPLES_DIR
 from scriptos.gui.components.file_field import BoolField, FileField
 from scriptos.gui.flow_layout import FlowLayout
 from scriptos.gui.icons import lucide_icon
@@ -252,9 +253,13 @@ class WorkspacePage(QWidget):
                 self.tool = load_tool_definition(path)
             except (ValueError, OSError) as exc:  # tomllib.TOMLDecodeError is a ValueError
                 QMessageBox.warning(self, "Tool definition", f"Could not read {path}:\n{exc}")
-                return
+                return False
         else:
-            self.tool = (parse_r_script if path.lower().endswith(".r") else parse_python_script)(path)
+            try:
+                self.tool = (parse_r_script if path.lower().endswith(".r") else parse_python_script)(path)
+            except (SyntaxError, ValueError, OSError) as exc:
+                QMessageBox.warning(self, "Script", f"Could not read {path}:\n{exc}")
+                return False
         self.tool_label.setText(self.tool.name)
         self._custom_runs_dir = None
         resolved_path = str(Path(path).resolve())
@@ -362,7 +367,8 @@ class WorkspacePage(QWidget):
     # ---- output location ----
 
     def _default_runs_dir(self) -> str:
-        if self.tool.executable:  # a definition lives in site-packages or a shared folder: don't write next to it
+        # definitions and built-in examples live in site-packages or the app bundle: don't write next to them
+        if self.tool.executable or Path(self.tool.script_path).resolve().parent == EXAMPLES_DIR:
             return str(Path.home() / "ScriptOS_runs")
         return str(Path(self.tool.script_path).parent / "runs")
 

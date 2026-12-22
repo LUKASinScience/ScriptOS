@@ -106,6 +106,7 @@ def run_tool(
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
             text=True,
+            errors="replace",  # one undecodable byte must not kill the reader thread (the child then blocks forever)
             bufsize=1,
             env=env,
         )
@@ -117,7 +118,7 @@ def run_tool(
         error_msg = f"Could not start '{command[0]}': {exc}"
         if on_line:
             on_line("stderr", error_msg)
-        (run_dir / "stderr.log").write_text(error_msg)
+        (run_dir / "stderr.log").write_text(error_msg, encoding="utf-8")
         (run_dir / "command.json").write_text(
             json.dumps({"command": shown, "exit_code": -1, "duration_seconds": round(duration, 2), "error": error_msg}, indent=2)
         )
@@ -144,8 +145,8 @@ def run_tool(
     monitor_thread.join()
 
     duration = time.monotonic() - start
-    (run_dir / "stdout.log").write_text("".join(stdout_lines))
-    (run_dir / "stderr.log").write_text("".join(stderr_lines))
+    (run_dir / "stdout.log").write_text("".join(stdout_lines), encoding="utf-8")
+    (run_dir / "stderr.log").write_text("".join(stderr_lines), encoding="utf-8")
     (run_dir / "command.json").write_text(
         json.dumps(
             {"command": shown, "exit_code": proc.returncode, "duration_seconds": round(duration, 2)},

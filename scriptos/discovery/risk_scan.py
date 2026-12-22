@@ -32,7 +32,7 @@ def _call_name(node: ast.Call) -> str | None:
 
 def scan_risks(script_path: str) -> list[str]:
     try:
-        tree = ast.parse(Path(script_path).read_text())
+        tree = ast.parse(Path(script_path).read_text(encoding="utf-8"))
     except (OSError, SyntaxError):
         return []
 

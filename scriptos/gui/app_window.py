@@ -219,7 +219,8 @@ class AppWindow(QMainWindow):
             self.open_script(path)
 
     def open_script(self, path: str):
-        self.workspace_page.load_path(path)
+        if self.workspace_page.load_path(path) is False:
+            return
         self.stack.setCurrentIndex(_WORKSPACE)
 
     def go_to_empty_state(self):

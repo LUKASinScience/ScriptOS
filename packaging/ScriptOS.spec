@@ -13,7 +13,7 @@ a = Analysis(
     [os.path.join(ROOT, "scriptos", "main.py")],
     pathex=[ROOT],
     binaries=[],
-    datas=[(os.path.join(ROOT, "scriptos", "tooldefs"), "scriptos/tooldefs")],
+    datas=[(os.path.join(ROOT, "scriptos", d), "scriptos/" + d) for d in ("tooldefs", "examples")],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},

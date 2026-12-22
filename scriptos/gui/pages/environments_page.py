@@ -356,7 +356,8 @@ class EnvironmentsPage(QWidget):
     def _install_package_in_selected_env(self):
         item = self.env_list.currentItem()
         package = self.env_install_edit.text().strip()
-        if not item or not package:
+        running = getattr(self, "_install_worker", None)
+        if not item or not package or (running and running.isRunning()):  # replacing a running QThread crashes
             return
         self.env_install_log.show()
         self.env_install_log.setPlainText(f"Installing {package} into '{item.text()}'…")

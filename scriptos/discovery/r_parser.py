@@ -107,7 +107,7 @@ def _detect_dependencies(source: str) -> list[Dependency]:
 
 def parse_r_script(script_path: str) -> Tool:
     path = Path(script_path)
-    source = path.read_text()
+    source = path.read_text(encoding="utf-8")
 
     parameters: list[Parameter] = []
     for match in _MAKE_OPTION_START.finditer(source):

@@ -32,6 +32,8 @@ def _label(arg: str, cwd: Path) -> str:
     p = Path(arg)
     if not p.is_absolute():
         return arg
+    if cwd in Path.home().parents:  # e.g. "/" for a Finder-launched app: relative would contain the user name
+        return p.name
     try:
         return str(p.relative_to(cwd))
     except ValueError:
