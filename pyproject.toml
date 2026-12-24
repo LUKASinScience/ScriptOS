@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "scriptos"
-version = "0.3.0"
+version = "0.4.0"
 description = "Command-line companion of ScriptOS: turn Python and R scripts into validated, reproducible tools, from the terminal or the desktop app."
 readme = "PYPI_README.md"
 requires-python = ">=3.11"

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0
+
+- Run records: `scriptos run --record` and workflows write a record that LaBook can open
+- Secrets wallet: clearer errors, secrets redacted from output, a damaged wallet file is kept
+- Fixes: run folders no longer collide, several hangs, inverted `store_false` flags, app builds missing data
+- New guide pages (security, R and Linux, working with LaBook)
+
 ## 0.3.0
 
 - File > Load Example (`hello_stats`, `reliontree_tree`) and File > Presets (save/apply form values per script, stored in `~/.scriptos/presets.json`; no delete/rename yet)

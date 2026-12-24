@@ -8,8 +8,8 @@ authors:
 repository-code: "https://github.com/LUKASinScience/ScriptOS"
 url: "https://lukasinscience.github.io/ScriptOS/"
 license: MIT
-version: "0.3.0"
-date-released: "2026-11-30"
+version: "0.4.0"
+date-released: "2026-12-24"
 abstract: "Turn a Python or R command-line script into a validated, reproducible desktop app, with no terminal required."
 keywords:
   - python
