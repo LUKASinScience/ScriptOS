@@ -29,7 +29,7 @@ Drag a `.py` or `.R` script onto ScriptOS and it:
 
 - **Builds the form** from the script's `argparse`/`optparse` flags and shows the exact command, live
 - **Checks before you run:** dependencies, scripts that would hang on `input()`, and risky code (`eval`, `os.system`, ...)
-- **Keeps a record:** live output, run history and a reproducibility report (command, parameters, environment, duration) for every run
+- **Keeps a record:** live output, run history and a reproducibility report (command, parameters, environment, duration) for every run; `scriptos run --record` and Workflows also write a run record that [LaBook can open](docs/with-labook.md)
 - **Limits resources:** cap memory/CPU so a runaway script gets killed automatically
 - **Scales past one script:** isolated environments, an encrypted Secrets Wallet, linear Workflows, a CLI and a Power Terminal
 
@@ -89,10 +89,9 @@ type = "float"
 Grab the latest build from **[Releases](../../releases/latest)** — no Python, no terminal:
 
 - **macOS:** download `ScriptOS.dmg`, open it, drag ScriptOS into Applications. The app is not signed with an Apple developer certificate yet, so on the first start right-click ScriptOS in Applications, choose **Open**, then **Open** again.
-- **macOS with Homebrew** (Apple Silicon): `brew install --cask LUKASinScience/tap/scriptos`
 - **Windows:** download `ScriptOS-windows.zip`, unzip it, run `ScriptOS.exe`
 - **Linux:** command line via `pipx` (below). Experimental desktop build: download `ScriptOS-linux.tar.gz`, extract, run `./ScriptOS/ScriptOS`; needs Qt system libraries (see the guide). Untested on a real distribution
-- **Command line only (any system with Python 3.11+):** `pipx install scriptos`; add the desktop app with `pipx install "scriptos[gui]"` and start it with `scriptos-gui`
+- **Command line only (any system with Python 3.11+):** ScriptOS is not on PyPI yet, so install from GitHub with `pipx install git+https://github.com/LUKASinScience/ScriptOS`; for the desktop app too use `pipx install "scriptos[gui] @ git+https://github.com/LUKASinScience/ScriptOS"` and start it with `scriptos-gui`
 
 Releases are built automatically by [`.github/workflows/release.yml`](.github/workflows/release.yml)
 whenever a `v*` tag is pushed; the release is created as a draft and published by hand. Tests run on macOS, Windows and Ubuntu via [`tests.yml`](.github/workflows/tests.yml). To build a copy yourself instead, see

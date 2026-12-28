@@ -47,15 +47,6 @@ Pick your system. You don't need a terminal for any of this.
 
         <!-- TODO screenshot: assets/shots/first-start-mac.png (Gatekeeper dialog) -->
 
-    ??? tip "Alternative for Homebrew users"
-        If you already use [Homebrew](https://brew.sh){ target="_blank" rel="noopener" }:
-
-        ```bash
-        brew install --cask LUKASinScience/tap/scriptos
-        ```
-
-        Same app as the `.dmg`; update with `brew upgrade --cask scriptos`.
-
 === "Windows"
 
     **You need:** Windows 10 or 11 (64-bit).
@@ -310,7 +301,6 @@ the menu bar. ScriptOS offers to restart so the change applies cleanly.
 
     Drag **ScriptOS** from *Applications* to the Trash. Your environments, presets and the secrets
     wallet stay in the hidden folder `~/.scriptos`; delete it too if you want everything gone.
-    Homebrew: `brew uninstall --cask --zap scriptos`.
 
 === "Windows"
 
@@ -343,11 +333,12 @@ Nothing in this section is needed to use ScriptOS.
 === "Command line (pip)"
 
     The `scriptos` command-line tool (`scriptos list`, `scriptos run`, saved environments) is a
-    Python package and needs Python 3.11 or newer:
+    Python package and needs Python 3.11 or newer. It is not on PyPI yet, so install it from GitHub:
 
     ```bash
-    pipx install scriptos
-    pipx install "scriptos[gui]"    # optional: also the desktop app, start it with: scriptos-gui
+    pipx install git+https://github.com/LUKASinScience/ScriptOS
+    # or, with the desktop app too (start it with: scriptos-gui)
+    pipx install "scriptos[gui] @ git+https://github.com/LUKASinScience/ScriptOS"
     ```
 
 === "Build it yourself"
